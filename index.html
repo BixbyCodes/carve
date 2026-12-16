@@ -13,9 +13,9 @@
    Layout: sticky bar, lit statue beside its stat rack, then a phase-coloured vertical log. */
 :root{
   color-scheme: dark;
-  --bg:#160f23; --surface:#20172f; --surface-2:#2a1f3d;
-  --line:#352a4a; --line-2:#4b3b68;
-  --text:#f6f0fd; --text-2:#bcabd3; --text-3:#8d7da9;
+  --bg:#100a1b; --surface:#1b1430; --surface-2:#241b3c;
+  --line:#302544; --line-2:#50406f;
+  --text:#f8f4fd; --text-2:#c5b6da; --text-3:#9385b0;
   --gold:#ffc23d; --coral:#ff6a4d; --jade:#35e0a1; --cyan:#4fd1ff; --pink:#ff5ea8; --violet:#a98bff;
   --p1:var(--gold); --p2:var(--coral); --p3:var(--jade); --ph:var(--gold);
   --dsa:var(--gold); --mern:var(--cyan); --good:var(--jade); --hard:var(--coral); --str:var(--coral);
@@ -34,12 +34,12 @@ body{
 body::after{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(62% 46% at 6% -4%,  rgba(255,194,61,.20), transparent 68%),
-    radial-gradient(56% 40% at 98% 4%,  rgba(255,94,168,.17), transparent 68%),
-    radial-gradient(75% 46% at 48% 102%,rgba(79,209,255,.13), transparent 70%);
+    radial-gradient(58% 42% at 4% -6%,  rgba(255,194,61,.13), transparent 66%),
+    radial-gradient(52% 36% at 99% 2%,  rgba(255,94,168,.11), transparent 66%),
+    radial-gradient(70% 42% at 48% 103%,rgba(79,209,255,.08), transparent 68%);
 }
 body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.11;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 h1,h2,h3,h4,h5{margin:0;font-family:var(--display);text-wrap:balance;letter-spacing:-.018em}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px;position:relative}
 
 /* ---------- command bar ---------- */
-.bar{position:sticky;top:0;z-index:30;background:rgba(22,15,35,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(16,10,27,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .bar-id{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
 .bar-prog{flex:1;min-width:120px;display:flex;align-items:center;gap:10px}
@@ -1082,6 +1082,28 @@ function computeStats(){
   return {str, mind, vit, pct, trainR, cleanR, trainT, cleanT, doneItems, idle, rust, started:past.length};
 }
 
+/* Right half of a frontal standing figure, in head-units.
+   y: 0 = crown, 7.6 = soles.  gain: how much muscle changes that point's width.
+   Traced crown -> shoulder -> down outer arm -> round the hand -> back up the inner arm
+   -> armpit -> down the torso -> leg -> foot -> back up the inner leg -> crotch.
+   The notch at the armpit and the gap between arm and ribs are what make it read as a body. */
+const HALF = [
+  [0.00,0.00,0.05],[0.20,0.04,0.05],[0.33,0.20,0.06],[0.37,0.44,0.06],[0.33,0.68,0.08],
+  [0.25,0.86,0.10],[0.15,0.99,0.12],
+  [0.19,1.09,0.35],[0.23,1.23,0.42],
+  [0.48,1.35,0.78],[0.78,1.46,0.96],[0.98,1.58,1.00],
+  [1.10,1.78,1.00],[1.14,2.06,0.98],[1.10,2.40,0.95],[1.06,2.70,0.90],[1.02,2.92,0.78],
+  [1.08,3.16,0.72],[1.05,3.48,0.64],[1.02,3.78,0.54],
+  [1.04,4.00,0.44],[1.00,4.28,0.38],[0.90,4.28,0.36],[0.88,4.02,0.42],
+  [0.91,3.74,0.52],[0.93,3.42,0.62],[0.93,3.00,0.74],[0.90,2.62,0.86],[0.85,2.24,0.90],[0.80,2.02,0.86],
+  [0.74,2.30,0.90],[0.68,2.66,0.70],[0.62,3.00,0.14],[0.66,3.28,0.22],[0.76,3.52,0.32],[0.80,3.78,0.34],
+  [0.80,4.16,0.78],[0.72,4.66,0.80],[0.60,5.10,0.64],[0.50,5.45,0.26],
+  [0.54,5.74,0.72],[0.50,6.08,0.58],[0.38,6.58,0.24],[0.28,7.02,0.10],[0.30,7.28,0.08],
+  [0.48,7.44,0.05],[0.46,7.56,0.05],[0.10,7.56,0.05],
+  [0.13,7.20,0.08],[0.19,6.74,0.20],[0.25,6.24,0.44],[0.29,5.72,0.54],[0.27,5.45,0.24],
+  [0.25,4.86,0.58],[0.21,4.36,0.60],[0.14,4.00,0.44],[0.00,3.92,0.28]
+];
+
 function drawStatue(s){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const W = Math.max(200, Math.round(cv.clientWidth || 320));
@@ -1089,97 +1111,124 @@ function drawStatue(s){
   if(cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv.style.height = H+"px";
   }
-  const g = g2, dark = isDark();
+  const g = g2;
   g.setTransform(dpr,0,0,dpr,0,0);
   g.clearRect(0,0,W,H);
 
-  /* niche */
+  /* the niche, lit with coloured lamps */
   const bg = g.createLinearGradient(0,0,W*0.3,H);
   bg.addColorStop(0,"#241a3d"); bg.addColorStop(0.55,"#180f2a"); bg.addColorStop(1,"#0d0818");
   g.fillStyle = bg; g.fillRect(0,0,W,H);
   const warm = g.createRadialGradient(W*0.22,H*0.08,0, W*0.22,H*0.08, H*0.82);
-  warm.addColorStop(0, rgba("#ffc23d", 0.30)); warm.addColorStop(0.5, rgba("#ff6a4d", 0.09)); warm.addColorStop(1,"rgba(255,194,61,0)");
+  warm.addColorStop(0, rgba("#ffc23d",0.30)); warm.addColorStop(0.5, rgba("#ff6a4d",0.09)); warm.addColorStop(1,"rgba(255,194,61,0)");
   g.fillStyle = warm; g.fillRect(0,0,W,H);
   const cool = g.createRadialGradient(W*0.95,H*0.82,0, W*0.95,H*0.82, H*0.72);
-  cool.addColorStop(0, rgba("#4fd1ff", 0.20)); cool.addColorStop(1,"rgba(79,209,255,0)");
+  cool.addColorStop(0, rgba("#4fd1ff",0.20)); cool.addColorStop(1,"rgba(79,209,255,0)");
   g.fillStyle = cool; g.fillRect(0,0,W,H);
   const rose = g.createRadialGradient(W*0.86,H*0.06,0, W*0.86,H*0.06, H*0.46);
-  rose.addColorStop(0, rgba("#ff5ea8", 0.17)); rose.addColorStop(1,"rgba(255,94,168,0)");
+  rose.addColorStop(0, rgba("#ff5ea8",0.17)); rose.addColorStop(1,"rgba(255,94,168,0)");
   g.fillStyle = rose; g.fillRect(0,0,W,H);
 
-  /* geometry */
-  const plinthY = H*0.878, topY = H*0.082, feetY = plinthY;
-  const figH = feetY-topY, hH = figH/7.6, cxp = W*0.5, sl = 1-s.str;
-  const neckY = topY + hH*(0.98+sl*0.12), shY = topY + hH*(1.34+sl*0.16);
-  const chY = topY + hH*2.12, wsY = topY + hH*3.06, hipY = topY + hH*3.78;
-  const kneeY = topY + hH*5.46, ankY = feetY;
-  const shW = lerp(hH*0.60, hH*1.15, s.str), chW = lerp(hH*0.52, hH*0.90, s.str);
-  const wsW = lerp(hH*0.41, hH*0.55, s.str), hpW = lerp(hH*0.50, hH*0.65, s.str);
-  const nkW = lerp(hH*0.155,hH*0.265,s.str), amW = lerp(hH*0.115,hH*0.230,s.str);
-  const thW = lerp(hH*0.200,hH*0.330,s.str), caW = lerp(hH*0.150,hH*0.245,s.str);
-  const hdRx = hH*0.335, hdRy = hH*0.455, hdY = neckY - hdRy*0.92;
+  /* figure frame */
+  const plinthY = H*0.876, topY = H*0.074;
+  const U = (plinthY-topY)/7.6, cxp = W*0.5, hH = U;
+  const slump = (1-s.str);
+  const wscale = gn => lerp(1-gn*0.22, 1+gn*0.40, s.str);
+  const ty = by => by + (by < 2.1 ? slump*(0.055 + 0.085*(1-by/2.1)) : 0);
+  const PX = (bx,gn) => cxp + bx*wscale(gn)*U;
+  const PY = by => topY + ty(by)*U;
 
+  const ARM0 = 12, ARM1 = 29;                 /* deltoid through armpit */
+  const armOut = (0.05 + s.str*0.13)*U;       /* arms stand off the body as it broadens */
+  const pts = [];
+  for(let i=0;i<HALF.length;i++){ const [bx,by,gn]=HALF[i];
+    pts.push([PX(bx,gn) + (i>=ARM0&&i<=ARM1 ? armOut : 0), PY(by)]); }
+  for(let i=HALF.length-2; i>=1; i--){ const [bx,by,gn]=HALF[i];
+    pts.push([PX(-bx,gn) - (i>=ARM0&&i<=ARM1 ? armOut : 0), PY(by)]); }
+
+  const headCy = PY(0.48), headRx = 0.37*wscale(0.06)*U, headRy = 0.50*U;
+  const hdY = headCy, hdRy = headRy;
+
+  function figurePath(){
+    const n = pts.length;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for(let i=0;i<n;i++){
+      const p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+      g.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6,
+                      p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6, p2[0], p2[1]);
+    }
+    g.closePath();
+  }
+
+  /* marble */
   const L = mix("#cfd3e4","#fff4de", s.vit), M = mix("#8d93b0","#e3cfa6", s.vit), D = mix("#4e5478","#9c7f63", s.vit);
-  const grad = g.createLinearGradient(cxp-W*0.30, topY, cxp+W*0.34, feetY);
+  const grad = g.createLinearGradient(cxp-W*0.30, topY, cxp+W*0.34, plinthY);
   grad.addColorStop(0,L); grad.addColorStop(0.44,M); grad.addColorStop(1,D);
 
-  const limbs = [
-    [[[cxp-shW*0.90, shY+hH*0.12],[cxp-shW*1.08, wsY],[cxp-hpW*1.14, hipY+hH*0.62]], amW*2],
-    [[[cxp+shW*0.90, shY+hH*0.12],[cxp+shW*1.08, wsY],[cxp+hpW*1.14, hipY+hH*0.62]], amW*2],
-    [[[cxp-hpW*0.52, hipY],[cxp-hpW*0.58, kneeY]], thW*2],
-    [[[cxp+hpW*0.52, hipY],[cxp+hpW*0.58, kneeY]], thW*2],
-    [[[cxp-hpW*0.58, kneeY],[cxp-hpW*0.52, ankY]], caW*2],
-    [[[cxp+hpW*0.58, kneeY],[cxp+hpW*0.52, ankY]], caW*2],
-    [[[cxp, hdY+hdRy*0.52],[cxp, shY-hH*0.04]], nkW*2]
-  ];
-  const torsoPath = () => {
-    g.beginPath();
-    g.moveTo(cxp-shW, shY);
-    g.quadraticCurveTo(cxp-chW*1.04, chY, cxp-wsW, wsY);
-    g.quadraticCurveTo(cxp-hpW*0.95, hipY-hH*0.24, cxp-hpW, hipY+hH*0.10);
-    g.lineTo(cxp+hpW, hipY+hH*0.10);
-    g.quadraticCurveTo(cxp+hpW*0.95, hipY-hH*0.24, cxp+wsW, wsY);
-    g.quadraticCurveTo(cxp+chW*1.04, chY, cxp+shW, shY);
-    g.quadraticCurveTo(cxp, shY-hH*0.36, cxp-shW, shY);
-    g.closePath();
-  };
-  const headPath = () => { g.beginPath(); g.ellipse(cxp, hdY, hdRx, hdRy, 0, 0, Math.PI*2); };
-  const traceLimbs = w => { for(const [pts,lw] of limbs){ g.lineWidth = w==null?lw:w; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke(); } };
-
   /* floor shadow */
-  g.save();
-  g.fillStyle = rgba("#000000", 0.6);
-  g.beginPath(); g.ellipse(cxp, H*0.957, W*0.30, H*0.018, 0, 0, Math.PI*2); g.filter="blur(6px)"; g.fill();
+  g.save(); g.fillStyle = rgba("#000000",0.6); g.filter = "blur(7px)";
+  g.beginPath(); g.ellipse(cxp, H*0.955, W*0.29, H*0.017, 0, 0, Math.PI*2); g.fill(); g.restore();
+
+  /* body */
+  g.save(); g.fillStyle = grad; figurePath(); g.fill(); g.restore();
+
+  /* a cool rim light down the right edge, so it reads as carved and not flat */
+  g.save(); figurePath(); g.clip();
+  const rim = g.createLinearGradient(cxp+0.3*U, 0, cxp+1.25*U, 0);
+  rim.addColorStop(0,"rgba(79,209,255,0)"); rim.addColorStop(1, rgba("#9fe4ff",0.30));
+  g.fillStyle = rim; g.fillRect(cxp, topY-U, W, plinthY-topY+2*U);
+  const key = g.createLinearGradient(cxp-1.2*U, topY, cxp+0.2*U, topY+3*U);
+  key.addColorStop(0, rgba("#fff3d6",0.26)); key.addColorStop(1,"rgba(255,243,214,0)");
+  g.fillStyle = key; g.fillRect(cxp-W, topY-U, W, plinthY-topY+2*U);
   g.restore();
 
-  /* the figure */
-  g.save(); g.strokeStyle = grad; g.fillStyle = grad; g.lineCap="round"; g.lineJoin="round";
-  traceLimbs(); torsoPath(); g.fill(); headPath(); g.fill();
+  /* anatomy, drawn inside the silhouette and deepening with strength */
+  g.save(); figurePath(); g.clip();
+  const defA = 0.10 + s.str*0.34;
+  g.globalAlpha = defA; g.strokeStyle = D; g.lineCap = "round"; g.lineJoin = "round";
+  g.lineWidth = Math.max(1, U*0.040);
+  const mx = (bx,gn) => cxp + bx*wscale(gn==null?0.85:gn)*U, my = by => topY + ty(by)*U;
+  const seg = (a,b,c,d,gn)=>{ g.beginPath(); g.moveTo(mx(a,gn),my(b)); g.lineTo(mx(c,gn),my(d)); g.stroke(); };
+  const arcq = (a,b,c,d,e,f,gn)=>{ g.beginPath(); g.moveTo(mx(a,gn),my(b)); g.quadraticCurveTo(mx(c,gn),my(d),mx(e,gn),my(f)); g.stroke(); };
+  /* clavicles */
+  seg(-0.06,1.34, -0.74,1.46, 0.9); seg(0.06,1.34, 0.74,1.46, 0.9);
+  /* pectorals */
+  arcq(-0.70,2.02, -0.38,2.36, -0.04,2.22, 0.9);
+  arcq( 0.70,2.02,  0.38,2.36,  0.04,2.22, 0.9);
+  /* sternum and linea alba */
+  seg(0,1.52, 0,1.50, 0.5);
+  g.beginPath(); g.moveTo(mx(0,0.5),my(1.70)); g.lineTo(mx(0,0.5),my(3.10)); g.stroke();
+  /* abdominals */
+  for(let i=0;i<3;i++){ const yy = 2.46+i*0.26; g.beginPath(); g.moveTo(mx(-0.30,0.4),my(yy)); g.lineTo(mx(0.30,0.4),my(yy)); g.stroke(); }
+  /* navel */
+  g.beginPath(); g.arc(mx(0,0.3),my(3.02), Math.max(1,U*0.045), 0, Math.PI*2); g.stroke();
+  /* serratus / obliques */
+  arcq(-0.62,2.52, -0.52,2.88, -0.40,3.16, 0.7); arcq(0.62,2.52, 0.52,2.88, 0.40,3.16, 0.7);
+  /* deltoid separation */
+  g.save(); g.translate(-armOut,0); arcq(-0.74,1.60,-1.02,1.84,-0.86,2.10,1.0); g.restore();
+  g.save(); g.translate( armOut,0); arcq( 0.74,1.60, 1.02,1.84, 0.86,2.10,1.0); g.restore();
+  /* biceps */
+  g.save(); g.translate(-armOut,0); arcq(-0.86,2.20,-0.94,2.52,-0.90,2.84,0.9); g.restore();
+  g.save(); g.translate( armOut,0); arcq( 0.86,2.20, 0.94,2.52, 0.90,2.84,0.9); g.restore();
+  /* inguinal crease */
+  arcq(-0.62,3.52, -0.34,3.86, -0.04,3.92, 0.4); arcq(0.62,3.52, 0.34,3.86, 0.04,3.92, 0.4);
+  /* quadriceps and knees */
+  arcq(-0.62,4.30, -0.50,4.86, -0.40,5.26, 0.8); arcq(0.62,4.30, 0.50,4.86, 0.40,5.26, 0.8);
+  g.beginPath(); g.ellipse(mx(-0.39,0.3),my(5.44), U*0.13, U*0.17, 0,0,Math.PI*2); g.stroke();
+  g.beginPath(); g.ellipse(mx( 0.39,0.3),my(5.44), U*0.13, U*0.17, 0,0,Math.PI*2); g.stroke();
+  /* calves */
+  arcq(-0.44,5.70, -0.36,6.06, -0.30,6.40, 0.6); arcq(0.44,5.70, 0.36,6.06, 0.30,6.40, 0.6);
   g.restore();
 
-  /* musculature, stronger as strength grows */
-  g.save(); g.globalAlpha = 0.05 + s.str*0.27; g.strokeStyle = D;
-  g.lineWidth = Math.max(1, hH*0.034); g.lineCap="round";
-  g.beginPath(); g.moveTo(cxp-chW*0.78, shY+hH*0.44); g.quadraticCurveTo(cxp, chY-hH*0.06, cxp+chW*0.78, shY+hH*0.44); g.stroke();
-  g.beginPath(); g.moveTo(cxp, shY+hH*0.32); g.lineTo(cxp, wsY-hH*0.06); g.stroke();
-  for(let i=0;i<3;i++){ const y = chY+hH*(0.28+i*0.36); if(y > wsY-hH*0.06) break;
-    g.beginPath(); g.moveTo(cxp-wsW*0.60, y); g.lineTo(cxp+wsW*0.60, y); g.stroke(); }
-  g.beginPath(); g.arc(cxp-shW*0.78, shY+hH*0.20, hH*0.27, 0.35, 2.75); g.stroke();
-  g.beginPath(); g.arc(cxp+shW*0.78, shY+hH*0.20, hH*0.27, 0.39, 2.79); g.stroke();
-  g.beginPath(); g.moveTo(cxp-hpW*0.46, hipY+hH*0.30); g.lineTo(cxp-hpW*0.50, kneeY-hH*0.20); g.stroke();
-  g.beginPath(); g.moveTo(cxp+hpW*0.46, hipY+hH*0.30); g.lineTo(cxp+hpW*0.50, kneeY-hH*0.20); g.stroke();
-  g.restore();
-
-  /* cracks and dullness when vitality is low */
+  /* cracks while vitality is low */
   const ca = (1-s.vit)*0.42;
   if(ca > 0.02){
-    const r = rnd(7); g.save(); g.globalAlpha = ca;
-    g.strokeStyle = "#2b2342";
-    g.lineWidth = Math.max(0.8, hH*0.022); g.lineCap="round";
-    for(let c=0;c<4;c++){
-      let x = cxp + (r()-0.5)*shW*1.7, y = shY + r()*(ankY-shY)*0.8;
+    const r = rnd(7); g.save(); figurePath(); g.clip();
+    g.globalAlpha = ca; g.strokeStyle = "#2b2342"; g.lineWidth = Math.max(0.8, U*0.024); g.lineCap="round";
+    for(let c=0;c<5;c++){
+      let x = cxp + (r()-0.5)*2.0*U, y = topY + (1.4 + r()*5.6)*U;
       g.beginPath(); g.moveTo(x,y);
-      for(let i=0;i<5;i++){ x += (r()-0.5)*hH*0.55; y += hH*0.28; g.lineTo(x,y); }
+      for(let i=0;i<5;i++){ x += (r()-0.5)*0.55*U; y += 0.30*U; g.lineTo(x,y); }
       g.stroke();
     }
     g.restore();
@@ -1192,66 +1241,68 @@ function drawStatue(s){
     const bw = W*0.325, r2 = rnd(19);
     g.save();
     g.beginPath(); g.moveTo(cxp-bw, plinthY+1); g.lineTo(cxp-bw, blockTop);
-    for(let i=1;i<=16;i++) g.lineTo(cxp-bw + 2*bw*(i/16), blockTop + (r2()-0.5)*hH*0.26);
+    for(let i=1;i<=16;i++) g.lineTo(cxp-bw + 2*bw*(i/16), blockTop + (r2()-0.5)*U*0.26);
     g.lineTo(cxp+bw, plinthY+1); g.closePath(); g.clip();
     const bgr = g.createLinearGradient(cxp-bw, blockTop, cxp+bw, plinthY);
     bgr.addColorStop(0,   mix("#9c9ebd","#c7b79c", s.vit*0.45));
     bgr.addColorStop(0.55,mix("#6a6c8c","#9a8a74", s.vit*0.45));
     bgr.addColorStop(1,   mix("#3e4062","#6b5d4c", s.vit*0.45));
-    g.fillStyle = bgr; g.fillRect(cxp-bw-2, blockTop-hH, 2*bw+4, plinthY-blockTop+hH*2);
-    g.globalAlpha = 0.13; g.strokeStyle = "#241d38";
-    g.lineWidth = Math.max(1, hH*0.03); g.lineCap="round";
+    g.fillStyle = bgr; g.fillRect(cxp-bw-2, blockTop-U, 2*bw+4, plinthY-blockTop+U*2);
+    g.globalAlpha = 0.13; g.strokeStyle = "#241d38"; g.lineWidth = Math.max(1, U*0.032); g.lineCap="round";
     const r3 = rnd(53);
-    for(let i=0;i<80;i++){
-      const px = cxp-bw + r3()*2*bw, py = blockTop + r3()*(plinthY-blockTop), len = hH*(0.12+r3()*0.26);
+    for(let i=0;i<90;i++){
+      const px = cxp-bw + r3()*2*bw, py = blockTop + r3()*(plinthY-blockTop), len = U*(0.12+r3()*0.26);
       g.beginPath(); g.moveTo(px,py); g.lineTo(px+len*0.72, py+len*0.52); g.stroke();
     }
-    /* the figure still waiting inside the stone */
-    g.globalAlpha = 0.20; g.strokeStyle = "#cfc6e6";
-    g.lineWidth = Math.max(1, hH*0.045); g.lineJoin="round";
-    torsoPath(); g.stroke(); headPath(); g.stroke(); traceLimbs(Math.max(1,hH*0.045));
+    g.globalAlpha = 0.20; g.strokeStyle = "#cfc6e6"; g.lineWidth = Math.max(1, U*0.05);
+    figurePath(); g.stroke();
     g.restore();
   }
 
-  /* mind: a constellation above a head that has been carved */
+  /* mind: a constellation over a head that has been carved out */
   if(s.mind > 0.015 && blockTop > hdY + hdRy*0.6){
-    const ma = s.mind, pts = Math.round(3 + ma*13), R = hdRx*(2.0 + ma*1.5);
+    const ma = s.mind, n = Math.round(3 + ma*13), R = headRx*(2.0 + ma*1.5);
     g.save();
     const gl = g.createRadialGradient(cxp, hdY, 0, cxp, hdY, R*1.6);
-    gl.addColorStop(0, rgba("#f0a550", 0.05+ma*0.28)); gl.addColorStop(1, "rgba(240,165,80,0)");
+    gl.addColorStop(0, rgba("#ffc23d", 0.05+ma*0.30)); gl.addColorStop(1,"rgba(255,194,61,0)");
     g.fillStyle = gl; g.beginPath(); g.arc(cxp, hdY, R*1.6, 0, Math.PI*2); g.fill();
-    g.strokeStyle = rgba("#f0a550", 0.22+ma*0.5); g.fillStyle = rgba("#f0a550", 0.4+ma*0.5);
-    g.lineWidth = Math.max(0.8, hH*0.022);
+    g.strokeStyle = rgba("#ffc23d", 0.22+ma*0.5); g.fillStyle = rgba("#ffd77a", 0.45+ma*0.5);
+    g.lineWidth = Math.max(0.8, U*0.024);
     const node = [];
-    for(let i=0;i<pts;i++){
-      const a = -Math.PI*0.5 + (i-(pts-1)/2)*(Math.PI*1.04/Math.max(1,pts-1));
-      const rr = R*(0.82 + ((i*37)%11)/11*0.3);
-      node.push([cxp+Math.cos(a)*rr*1.00, hdY+Math.sin(a)*rr]);
+    for(let i=0;i<n;i++){
+      const a = -Math.PI*0.5 + (i-(n-1)/2)*(Math.PI*1.04/Math.max(1,n-1));
+      const rr = R*(0.84 + ((i*37)%11)/11*0.28);
+      node.push([cxp+Math.cos(a)*rr, hdY+Math.sin(a)*rr]);
     }
     g.beginPath(); node.forEach((p,i)=> i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
-    node.forEach(p=>{ g.beginPath(); g.arc(p[0],p[1], hH*0.032, 0, Math.PI*2); g.fill(); });
-    if(ma > 0.3){
-      g.globalAlpha = (ma-0.3)/0.7; g.strokeStyle = rgba("#a3907a",0.85); g.lineWidth = Math.max(0.8,hH*0.028);
-      g.beginPath(); g.moveTo(cxp-hdRx*0.62, hdY-hdRy*0.10); g.lineTo(cxp-hdRx*0.16, hdY-hdRy*0.04); g.stroke();
-      g.beginPath(); g.moveTo(cxp+hdRx*0.62, hdY-hdRy*0.10); g.lineTo(cxp+hdRx*0.16, hdY-hdRy*0.04); g.stroke();
-      g.beginPath(); g.moveTo(cxp-hdRx*0.30, hdY+hdRy*0.52); g.quadraticCurveTo(cxp, hdY+hdRy*0.74, cxp+hdRx*0.30, hdY+hdRy*0.52); g.stroke();
+    node.forEach(p=>{ g.beginPath(); g.arc(p[0],p[1], U*0.034, 0, Math.PI*2); g.fill(); });
+    /* the face gets cut as the mind sharpens */
+    if(ma > 0.25){
+      g.globalAlpha = Math.min(1,(ma-0.25)/0.5); g.strokeStyle = rgba("#6c5a7e",0.85);
+      g.lineWidth = Math.max(0.9, U*0.032); g.lineCap="round";
+      const fx = v => cxp + v*headRx, fy = v => hdY + v*headRy;
+      g.beginPath(); g.moveTo(fx(-0.74),fy(-0.20)); g.quadraticCurveTo(fx(-0.40),fy(-0.34), fx(-0.12),fy(-0.16)); g.stroke();
+      g.beginPath(); g.moveTo(fx( 0.74),fy(-0.20)); g.quadraticCurveTo(fx( 0.40),fy(-0.34), fx( 0.12),fy(-0.16)); g.stroke();
+      g.beginPath(); g.moveTo(fx(0),fy(-0.16)); g.lineTo(fx(-0.06),fy(0.26)); g.lineTo(fx(0.12),fy(0.30)); g.stroke();
+      g.beginPath(); g.moveTo(fx(-0.26),fy(0.54)); g.quadraticCurveTo(fx(0),fy(0.62), fx(0.26),fy(0.54)); g.stroke();
+      g.beginPath(); g.moveTo(fx(-0.86),fy(-0.62)); g.quadraticCurveTo(fx(0),fy(-1.10), fx(0.86),fy(-0.62)); g.stroke();
     }
     g.restore();
   }
 
   /* plinth */
   g.save();
-  const pw1 = W*0.285, pw2 = W*0.335, pbY = H*0.955;
+  const pw1 = W*0.275, pw2 = W*0.325, pbY = H*0.952;
   g.beginPath(); g.moveTo(cxp-pw1, plinthY); g.lineTo(cxp+pw1, plinthY); g.lineTo(cxp+pw2, pbY); g.lineTo(cxp-pw2, pbY); g.closePath();
   const pg = g.createLinearGradient(cxp-pw2, plinthY, cxp+pw2, pbY);
   pg.addColorStop(0,"#4a3f68"); pg.addColorStop(1,"#1d1730");
   g.fillStyle = pg; g.fill();
-  g.strokeStyle = rgba(dark?"#000000":"#67727a", 0.35); g.lineWidth = 1; g.stroke();
+  g.strokeStyle = rgba("#000000",0.4); g.lineWidth = 1; g.stroke();
   g.restore();
 
   /* vignette */
   const vg = g.createRadialGradient(W*0.5,H*0.45,H*0.3, W*0.5,H*0.5,H*0.78);
-  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1, rgba("#0a0614", 0.62));
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1, rgba("#0a0614",0.62));
   g.fillStyle = vg; g.fillRect(0,0,W,H);
 }
 
