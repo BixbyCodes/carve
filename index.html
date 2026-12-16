@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready by Feb 1</title>
+<meta name="claude:search" content="A 46-day training tracker running 18 December to 1 February for a final-year computer science student restarting DSA and revising a MERN stack. Its centrepiece is a marble figure drawn on canvas that is carved out of a block of stone as work is logged: training shapes the body, finishing plan items lights the head, eating clean warms the grey stone to polished ivory, and stopping reverses it. Below the figure, each day lists named LeetCode problems and a project-revision task to tick off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a sticky command bar, today's work lifted to the top, then a phase-grouped
+   vertical log where each day is a date rail beside two coloured track columns.
+   Collapses to one column at 760px, because most ticking happens on a phone. */
+:root{
+  color-scheme: light;
+  --bg:#edf0f2;
+  --surface:#ffffff;
+  --surface-2:#f5f8f9;
+  --ink:#101922;
+  --ink-2:#4c5d6b;
+  --ink-3:#7f919e;
+  --line:#dde4e9;
+  --line-2:#c7d2da;
+  --dsa:#9c540a;
+  --dsa-bg:#fbf1e3;
+  --dsa-line:#e7cfae;
+  --mern:#0a6a73;
+  --mern-bg:#e2f1f3;
+  --mern-line:#a9d3d7;
+  --good:#2c7a4f;
+  --good-bg:#e5f2ea;
+  --hard:#a8352c;
+  --str:#b1522c;
+  --niche:#dfe4e8;
+  --ring:#101922;
+  --shadow:0 1px 2px rgba(16,25,34,.05), 0 10px 26px -18px rgba(16,25,34,.45);
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d1319; --surface:#141c24; --surface-2:#1a242d;
+    --ink:#e9eff3; --ink-2:#9db1be; --ink-3:#6c808d;
+    --line:#243039; --line-2:#334350;
+    --dsa:#f0a550; --dsa-bg:#2a1d10; --dsa-line:#4a3621;
+    --mern:#4fc7cd; --mern-bg:#0e2a2d; --mern-line:#1f474b;
+    --good:#5bc98a; --good-bg:#122a1e;
+    --hard:#e8776b;
+    --str:#e2805a; --niche:#0b1116;
+    --ring:#e9eff3;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d1319; --surface:#141c24; --surface-2:#1a242d;
+  --ink:#e9eff3; --ink-2:#9db1be; --ink-3:#6c808d;
+  --line:#243039; --line-2:#334350;
+  --dsa:#f0a550; --dsa-bg:#2a1d10; --dsa-line:#4a3621;
+  --mern:#4fc7cd; --mern-bg:#0e2a2d; --mern-line:#1f474b;
+  --good:#5bc98a; --good-bg:#122a1e;
+  --hard:#e8776b;
+  --str:#e2805a; --niche:#0b1116;
+  --ring:#e9eff3;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5{margin:0;font-family:var(--display);text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+
+/* ---------- command bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar-in{
+  max-width:1060px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.bar-id{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.bar-prog{flex:1;min-width:120px;display:flex;align-items:center;gap:10px}
+.meter{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);transition:width .4s cubic-bezier(.2,.7,.3,1)}
+.bar-pct{font-family:var(--mono);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.btn{
+  border:1px solid var(--line-2);background:var(--surface);
+  padding:6px 13px;border-radius:99px;cursor:pointer;
+  font-size:13px;font-weight:600;white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.btn:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{opacity:.88;background:var(--ink)}
+
+/* ---------- masthead ---------- */
+.mast{padding:40px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:14px;
+}
+.mast h1{font-size:clamp(40px,9vw,68px);line-height:.95;font-weight:800;letter-spacing:-.035em}
+.mast h1 em{font-style:normal;color:var(--dsa)}
+.lede{margin-top:16px;max-width:60ch;font-size:16.5px;color:var(--ink-2)}
+.lede b{color:var(--ink);font-weight:600}
+
+.tiles{
+  margin-top:28px;display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  grid-template-columns:repeat(4,1fr);
+}
+.tile{background:var(--surface);padding:15px 16px 14px;min-width:0}
+.tile .n{
+  font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05;
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em;
+}
+.tile .n small{font-size:15px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.tile .k{
+  margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.tile.hi .n{color:var(--dsa)}
+@media (max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- the statue ---------- */
+.studio{margin-top:38px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:1fr;gap:18px}}
+.plinthbox{border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:var(--niche);box-shadow:var(--shadow)}
+.plinthbox canvas{display:block;width:100%;height:auto}
+.plaque{border-top:1px solid var(--line);background:var(--surface);padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plaque .nm{font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.01em}
+.plaque .md{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+
+.statwrap{display:flex;flex-direction:column;gap:13px;min-width:0}
+.statlede{font-size:14.5px;color:var(--ink-2);max-width:60ch}
+.statlede b{color:var(--ink);font-weight:600}
+.stat{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.stat .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.stat .nm{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.stat .nm i{width:9px;height:9px;border-radius:2px;display:block;flex:none;transform:rotate(45deg)}
+.stat .vv{font-family:var(--mono);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .meter{margin-top:8px;height:8px}
+.stat .sub{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.stat .sub b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+.stat.s1 .nm i{background:var(--str)} .stat.s1 .meter i{background:var(--str)} .stat.s1 .vv{color:var(--str)}
+.stat.s2 .nm i{background:var(--dsa)} .stat.s2 .meter i{background:var(--dsa)} .stat.s2 .vv{color:var(--dsa)}
+.stat.s3 .nm i{background:var(--good)} .stat.s3 .meter i{background:var(--good)} .stat.s3 .vv{color:var(--good)}
+
+.logbar{border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);padding:12px 14px}
+.logbar .lh{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.logbar .lh b{color:var(--ink-2)}
+.bodyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.bchip{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--surface);border-radius:99px;
+  padding:6px 13px 6px 10px;font-size:13.5px;font-weight:600;
+  transition:background .14s,border-color .14s,color .14s;
+}
+.bchip .tick{width:16px;height:16px;border-radius:99px;border:1.5px solid var(--line-2);flex:none;position:relative}
+.bchip:hover{border-color:var(--ink-3)}
+.bchip[aria-pressed="true"]{border-color:transparent;color:#fff}
+.bchip[aria-pressed="true"] .tick{border-color:rgba(255,255,255,.75)}
+.bchip[aria-pressed="true"] .tick::after{content:"";position:absolute;left:4.3px;top:1.6px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)}
+.bchip.train[aria-pressed="true"]{background:var(--str)}
+.bchip.clean[aria-pressed="true"]{background:var(--good)}
+
+.day .bodyrow{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.day .bchip{padding:4px 11px 4px 8px;font-size:12.5px}
+.day .bchip .tick{width:14px;height:14px}
+.day .bchip[aria-pressed="true"] .tick::after{left:3.6px;top:1.2px;width:3.4px;height:7px}
+
+/* ---------- today ---------- */
+.today-head{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin:36px 0 14px;
+}
+.today-head h2{font-size:22px;font-weight:700}
+.today-head .when{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.focuscard{
+  border:1px solid var(--line-2);border-radius:16px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.focuscard .fstrip{
+  background:var(--ink);color:var(--bg);padding:9px 18px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.focuscard .fstrip b{font-family:var(--display);font-size:15px;font-weight:700}
+.focuscard .fstrip span{font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;opacity:.72}
+.focuscard .day{border:0;border-radius:0;box-shadow:none;background:transparent;margin:0;grid-template-columns:1fr}
+.focuscard .day.is-done{background:transparent}
+.focuscard .dbody{padding:16px 18px 15px}
+
+/* ---------- starred ---------- */
+.vault{
+  margin-top:34px;border:1px dashed var(--line-2);border-radius:14px;
+  background:var(--surface-2);padding:16px 18px;
+}
+.vault h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.vault h3 .cnt{
+  font-family:var(--mono);font-size:11px;font-weight:600;background:var(--dsa-bg);
+  color:var(--dsa);border:1px solid var(--dsa-line);padding:1px 7px;border-radius:99px;
+}
+.vault p.empty{margin-top:7px;font-size:14px;color:var(--ink-3);max-width:62ch}
+.vault ul{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.vault li a{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line-2);border-radius:99px;
+  padding:4px 11px;font-size:13px;font-weight:500;
+}
+.vault li a:hover{border-color:var(--dsa);color:var(--dsa)}
+.vault li a .dt{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+
+/* ---------- filters ---------- */
+.filters{
+  margin:40px 0 0;padding:14px 0 0;border-top:1px solid var(--line);
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.filters .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+.chip{
+  border:1px solid var(--line-2);background:var(--surface);border-radius:99px;
+  padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- phase ---------- */
+.phase{margin-top:46px;scroll-margin-top:66px}
+.phase-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.phase-num{
+  font-family:var(--display);font-size:44px;font-weight:800;line-height:.8;
+  letter-spacing:-.05em;color:var(--line-2);flex:none;
+}
+.phase-txt{flex:1;min-width:0}
+.phase-txt h2{font-size:clamp(23px,4.4vw,31px);font-weight:800;letter-spacing:-.03em}
+.phase-txt .range{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:5px}
+.phase-txt .goal{margin-top:9px;font-size:15px;color:var(--ink-2);max-width:66ch}
+.phase-meter{flex:none;width:112px;text-align:right}
+.phase-meter .pv{font-family:var(--mono);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.phase-meter .meter{margin-top:6px;width:100%}
+@media (max-width:620px){
+  .phase-meter{width:100%;text-align:left;order:3}
+  .phase-head{flex-wrap:wrap}
+}
+
+/* ---------- day ---------- */
+.day{
+  display:grid;grid-template-columns:76px 1fr;gap:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  margin-top:14px;overflow:hidden;scroll-margin-top:74px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.day.is-today{border-color:var(--dsa);box-shadow:0 0 0 3px color-mix(in srgb,var(--dsa) 16%,transparent)}
+.day.is-done{background:var(--surface-2)}
+.day.is-done .rail{opacity:.6}
+.day.hide{display:none}
+
+.rail{
+  background:var(--surface-2);border-right:1px solid var(--line);
+  padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;
+}
+.rail .dow{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.rail .dnum{font-family:var(--display);font-size:27px;font-weight:800;line-height:1.05;letter-spacing:-.04em}
+.rail .mon{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.rail .dix{
+  margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;
+  color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:7px;width:100%;text-align:center;
+}
+.day.is-today .rail{background:var(--dsa-bg);border-right-color:var(--dsa-line)}
+.day.is-today .rail .dnum{color:var(--dsa)}
+
+.dbody{padding:14px 16px 13px;min-width:0}
+.dhead{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.dhead h4{font-size:17px;font-weight:700;letter-spacing:-.02em;flex:1;min-width:0}
+.dcount{
+  font-family:var(--mono);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;
+  color:var(--ink-3);border:1px solid var(--line);border-radius:99px;padding:2px 8px;flex:none;white-space:nowrap;
+}
+.dcount.full{color:var(--good);border-color:var(--good);background:var(--good-bg)}
+.tagpill{
+  display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px;
+  margin-bottom:7px;
+}
+
+.track{margin-top:12px;border-left:2px solid;padding-left:13px}
+.track.dsa{border-color:var(--dsa-line)}
+.track.mern{border-color:var(--mern-line)}
+.tlabel{
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
+}
+.track.dsa .tlabel{color:var(--dsa)}
+.track.mern .tlabel{color:var(--mern)}
+.topic{font-family:var(--display);font-size:15px;font-weight:700;margin-top:4px;letter-spacing:-.015em}
+.pat{margin-top:5px;font-size:13.5px;color:var(--ink-2);max-width:68ch}
+.pat b{color:var(--ink);font-weight:600}
+
+.plist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:1px}
+.prow{display:flex;align-items:center;gap:9px;padding:4px 0;min-width:0}
+.prow .pname{flex:1;min-width:0;font-size:14.5px;cursor:pointer;line-height:1.35}
+.prow input:checked ~ .pname{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.pno{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);flex:none}
+.pill{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;border-radius:3px;padding:1px 5px;flex:none;
+  border:1px solid;letter-spacing:.04em;
+}
+.pill.E{color:var(--good);border-color:var(--good);background:var(--good-bg)}
+.pill.M{color:var(--dsa);border-color:var(--dsa-line);background:var(--dsa-bg)}
+.pill.H{color:var(--hard);border-color:var(--hard);background:transparent}
+
+input[type=checkbox].cb{
+  appearance:none;-webkit-appearance:none;margin:0;flex:none;
+  width:19px;height:19px;border:1.5px solid var(--line-2);border-radius:5px;
+  background:var(--surface);cursor:pointer;position:relative;transition:background .13s,border-color .13s;
+}
+input[type=checkbox].cb:hover{border-color:var(--ink-3)}
+input[type=checkbox].cb:checked{background:var(--good);border-color:var(--good)}
+input[type=checkbox].cb:checked::after{
+  content:"";position:absolute;left:5.6px;top:2.3px;width:4.4px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg);
+}
+.track.mern input[type=checkbox].cb:checked{background:var(--mern);border-color:var(--mern)}
+
+.star{
+  flex:none;border:0;background:none;padding:3px;cursor:pointer;line-height:0;
+  color:var(--line-2);border-radius:5px;transition:color .13s,transform .13s;
+}
+.star:hover{color:var(--dsa)}
+.star[aria-pressed="true"]{color:var(--dsa)}
+.star[aria-pressed="true"] svg{fill:currentColor}
+.star svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+.plink{flex:none;color:var(--ink-3);line-height:0;padding:3px;border-radius:5px}
+.plink:hover{color:var(--ink)}
+.plink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+.drill{
+  margin-top:9px;background:var(--dsa-bg);border:1px solid var(--dsa-line);border-radius:9px;
+  padding:9px 11px;font-size:13.5px;line-height:1.5;color:var(--ink-2);
+}
+.drill b{color:var(--dsa);font-weight:700;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;display:block;margin-bottom:3px}
+.drill code{font-family:var(--mono);font-size:12.5px;background:var(--surface);padding:1px 4px;border-radius:4px;border:1px solid var(--dsa-line)}
+
+.mrow{display:flex;align-items:flex-start;gap:9px;margin-top:9px}
+.mrow .mtxt{flex:1;min-width:0;font-size:14px;line-height:1.5;cursor:pointer;color:var(--ink-2)}
+.mrow .mtxt b{
+  font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--mern);font-weight:700;display:block;margin-bottom:1px;
+}
+.mrow input:checked ~ .mtxt{color:var(--ink-3)}
+.mrow input:checked ~ .mtxt b{opacity:.55}
+.mrow .mtxt a{color:var(--mern);text-decoration-thickness:1px;text-underline-offset:2px}
+
+.noteline{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+.noteline textarea{
+  width:100%;border:0;background:transparent;resize:none;color:var(--ink);
+  font:400 13.5px/1.5 var(--body);padding:0;min-height:22px;overflow:hidden;
+}
+.noteline textarea::placeholder{color:var(--ink-3);font-style:italic}
+.noteline textarea:focus{outline:none}
+.noteline:focus-within{border-top-color:var(--ink-3)}
+
+@media (max-width:760px){
+  .day{grid-template-columns:1fr}
+  .rail{
+    flex-direction:row;align-items:baseline;gap:8px;padding:9px 14px;
+    border-right:0;border-bottom:1px solid var(--line);
+  }
+  .rail .dnum{font-size:19px}
+  .rail .dix{margin:0 0 0 auto;border:0;padding:0;width:auto;text-align:right}
+  .day.is-today .rail{border-bottom-color:var(--dsa-line)}
+  .dbody{padding:13px 14px 12px}
+  .wrap{padding:0 14px 70px}
+  .bar-in{padding:9px 14px}
+}
+
+/* ---------- footer ---------- */
+.foot{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot p{font-size:13px;color:var(--ink-3);max-width:60ch}
+.sync{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.sync .dot{width:7px;height:7px;border-radius:99px;background:var(--ink-3);flex:none}
+.sync.on .dot{background:var(--good)}
+.sync.on{color:var(--good)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-id">Ready by Feb 1</span>
+    <span class="bar-prog"><span class="meter"><i id="barFill"></i></span><span class="bar-pct" id="barPct">0%</span></span>
+    <button class="btn solid" id="jumpToday">Today</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">Utsav Tripathi · 18 Dec 2026 → 1 Feb 2027 · 46 days</div>
+    <h1>Thirty days off.<br><em>Forty-six to get sharp.</em></h1>
+    <p class="lede">One week to get the syntax back under your fingers, a month of pattern-by-pattern DSA revision, and a final week of mocks. Every evening, a MERN or project topic from your own resume — because <b>Second Brain</b>, <b>Listhub</b> and the <b>Career Ascent</b> payment flow are what the interview will actually be about. On <b>1 February</b> you start applying.</p>
+    <div class="tiles">
+      <div class="tile hi"><div class="n" id="tCountdown">—</div><div class="k">Days to apply day</div></div>
+      <div class="tile"><div class="n" id="tProblems">0<small> / 0</small></div><div class="k">Problems ticked</div></div>
+      <div class="tile"><div class="n" id="tDays">0<small> / 46</small></div><div class="k">Days cleared</div></div>
+      <div class="tile"><div class="n" id="tStreak">0</div><div class="k">Day streak</div></div>
+    </div>
+  </header>
+
+  <section class="studio">
+    <div class="plinthbox">
+      <canvas id="statue" width="660" height="880" role="img" aria-label="A marble figure being carved out of a block of stone. It becomes more finished as training, study and clean eating are logged."></canvas>
+      <div class="plaque">
+        <span class="nm">Utsav Tripathi</span>
+        <span class="md" id="plaqueState">Marble · uncarved</span>
+      </div>
+    </div>
+    <div class="statwrap">
+      <p class="statlede">You start as a block of stone. <b>Training</b> shapes the body, <b>the plan</b> carves the head, <b>eating clean</b> turns cold grey rock into warm polished marble. Stop for a week and it goes back toward stone — that part is deliberate.</p>
+
+      <div class="stat s1">
+        <div class="top"><span class="nm"><i></i>Strength</span><span class="vv" id="vStr">0%</span></div>
+        <div class="meter"><i id="mStr"></i></div>
+        <p class="sub" id="sStr">Trained <b>0</b> of the last 14 days.</p>
+      </div>
+      <div class="stat s2">
+        <div class="top"><span class="nm"><i></i>Mind</span><span class="vv" id="vMind">0%</span></div>
+        <div class="meter"><i id="mMind"></i></div>
+        <p class="sub" id="sMind">No plan items ticked yet.</p>
+      </div>
+      <div class="stat s3">
+        <div class="top"><span class="nm"><i></i>Vitality</span><span class="vv" id="vVit">0%</span></div>
+        <div class="meter"><i id="mVit"></i></div>
+        <p class="sub" id="sVit">Ate clean on <b>0</b> of the last 14 days.</p>
+      </div>
+
+      <div class="logbar">
+        <div class="lh">Log for <b id="logDate">today</b></div>
+        <div class="bodyrow" id="logRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="today-head">
+    <h2 id="focusTitle">Today</h2>
+    <span class="when" id="focusWhen"></span>
+  </div>
+  <div class="focuscard" id="focusCard"></div>
+
+  <section class="vault">
+    <h3>Re-solve list <span class="cnt" id="vaultCount">0</span></h3>
+    <p class="empty" id="vaultEmpty">Star any problem you got wrong, looked up, or solved too slowly. Starred problems collect here, and the plan sends you back to them on every mock-OA day and on 24 January.</p>
+    <ul id="vaultList"></ul>
+  </section>
+
+  <div class="filters">
+    <span class="lbl">Show</span>
+    <button class="chip" data-filter="all" aria-pressed="true">All 46 days</button>
+    <button class="chip" data-filter="open" aria-pressed="false">Unfinished</button>
+    <button class="chip" data-filter="starred" aria-pressed="false">Days with stars</button>
+    <button class="chip" data-filter="mock" aria-pressed="false">Mock days</button>
+  </div>
+
+  <main id="phases"></main>
+
+  <footer class="foot">
+    <p>Progress is saved to your Claude account, so the same ticks show up on your phone and your laptop. Nothing here is shared with anyone else.</p>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <span class="sync" id="sync"><span class="dot"></span><span id="syncTxt">Saved on this device</span></span>
+      <button class="btn" id="resetBtn">Reset progress</button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ============================ THE PLAN ============================ */
+const LC = "https://leetcode.com/problems/";
+
+const PHASES = [
+{
+  n:"01", name:"Hands steady", range:"Fri 18 – Thu 24 Dec · 7 days",
+  goal:"Not a revision week. A reflex week. Five easy problems a day in Java, each chosen to force one specific part of the standard library back into your fingers, so that in an OA you are never spending minutes remembering whether it is .length, .length() or .size().",
+  days:[
+  { d:"2026-12-18", t:"Arrays, loops, and the Java array API",
+    dsa:{ mins:"50 min",
+      pat:"Everything today is a single pass. The point is the API, not the idea.",
+      ps:[["Two Sum",1,"E","two-sum"],["Running Sum of 1d Array",1480,"E","running-sum-of-1d-array"],["Find Numbers with Even Number of Digits",1295,"E","find-numbers-with-even-number-of-digits"],["Squares of a Sorted Array",977,"E","squares-of-a-sorted-array"],["Remove Element",27,"E","remove-element"]],
+      drill:"<code>int[] a = new int[n]</code> · <code>Arrays.sort</code> · <code>Arrays.fill</code> · <code>Arrays.toString</code> · <code>Arrays.copyOfRange</code> · enhanced for · <code>int[]</code> vs <code>ArrayList&lt;Integer&gt;</code> · and the three that always trip you: <code>a.length</code>, <code>list.size()</code>, <code>s.length()</code>." },
+    mern:{ mins:"60 min", topic:"JavaScript foundations: scope, hoisting, closures, this",
+      revise:"javascript.info — the <i>Variable scope, closure</i> chapter, then <i>Object methods, “this”</i>. 30 minutes, reading not skimming.",
+      practice:"Write six snippets from memory and predict the output <i>before</i> running each: a counter closure, a <code>once(fn)</code> wrapper, a <code>setTimeout</code> loop with <code>var</code> and then with <code>let</code>, a method that loses <code>this</code>, and the same method fixed with an arrow function." } },
+
+  { d:"2026-12-19", t:"Strings and StringBuilder",
+    dsa:{ mins:"50 min",
+      pat:"String work in Java is where most people lose OA time. Build the muscle memory today.",
+      ps:[["Reverse String",344,"E","reverse-string"],["Valid Palindrome",125,"E","valid-palindrome"],["First Unique Character in a String",387,"E","first-unique-character-in-a-string"],["Longest Common Prefix",14,"E","longest-common-prefix"],["Defanging an IP Address",1108,"E","defanging-an-ip-address"]],
+      drill:"<code>charAt</code> · <code>substring</code> · <code>toCharArray</code> · <code>StringBuilder</code> append/reverse/deleteCharAt/toString · <code>String.valueOf</code> · <code>Character.isLetterOrDigit</code> · <code>split</code> · <code>String.join</code> · <code>equals</code> vs <code>==</code>. Be able to say in one sentence why Java strings are immutable and what that costs you in a loop." },
+    mern:{ mins:"60 min", topic:"Async JavaScript and the event loop",
+      revise:"Jake Archibald, <i>In The Loop</i> (26 min on YouTube), then the MDN <i>Event loop</i> page. Call stack, task queue, microtask queue, and why a promise beats a <code>setTimeout(…, 0)</code>.",
+      practice:"Implement <code>myPromiseAll</code> from scratch, then <code>retry(fn, times, delayMs)</code> with exponential backoff. No library, no lookup. Both come up in MERN interviews constantly." } },
+
+  { d:"2026-12-20", t:"HashMap and HashSet",
+    dsa:{ mins:"50 min",
+      pat:"The single highest-yield data structure in any OA. If a problem says “count”, “seen before” or “frequency”, this is the answer.",
+      ps:[["Contains Duplicate",217,"E","contains-duplicate"],["Valid Anagram",242,"E","valid-anagram"],["Ransom Note",383,"E","ransom-note"],["Intersection of Two Arrays",349,"E","intersection-of-two-arrays"],["Majority Element",169,"E","majority-element"]],
+      drill:"<code>put</code> · <code>getOrDefault</code> · <code>merge</code> · <code>computeIfAbsent</code> · <code>containsKey</code> · iterating <code>entrySet()</code> with <code>Map.Entry</code> · <code>HashSet</code> add/contains · <code>Collections.max</code> · the <code>int[26]</code> frequency-array shortcut for lowercase letters · and the autoboxing trap where <code>Integer == Integer</code> quietly fails above 127." },
+    mern:{ mins:"60 min", topic:"ES6+ and TypeScript you already claim on the resume",
+      revise:"TypeScript Handbook — <i>Everyday Types</i> and <i>Generics</i>. Know cold: <code>interface</code> vs <code>type</code>, unions and narrowing, <code>Partial</code>/<code>Pick</code>/<code>Omit</code>/<code>Record</code>, and <code>unknown</code> vs <code>any</code>.",
+      practice:"Open Second Brain. Find five places with <code>any</code> or an implicit any and type them properly. Commit it. Your resume says TypeScript — the repo should agree." } },
+
+  { d:"2026-12-21", t:"Sorting, comparators and 2D arrays",
+    dsa:{ mins:"55 min",
+      pat:"Custom sort order is the most common thing people fumble under time pressure. Write each comparator without autocomplete.",
+      ps:[["Sort Array By Parity",905,"E","sort-array-by-parity"],["Height Checker",1051,"E","height-checker"],["Transpose Matrix",867,"E","transpose-matrix"],["Merge Intervals",56,"M","merge-intervals"],["K Closest Points to Origin",973,"M","k-closest-points-to-origin"]],
+      drill:"<code>Arrays.sort(a, (x,y) -&gt; x[0]-y[0])</code> · <code>Comparator.comparingInt</code> · <code>thenComparing</code> · <code>reversed()</code> · why <code>Arrays.sort(int[])</code> refuses a comparator and <code>Integer[]</code> accepts one · <code>int[][] g = new int[r][c]</code>, <code>g.length</code> = rows and <code>g[0].length</code> = columns · use <code>Integer.compare(a,b)</code> instead of subtraction so a big input cannot overflow." },
+    mern:{ mins:"60 min", topic:"React core, rebuilt from nothing",
+      revise:"react.dev — <i>Thinking in React</i> and <i>Choosing the State Structure</i>. Props vs state, lists and keys, controlled inputs, lifting state up.",
+      practice:"Blank Vite file, 45 minutes on a timer: a todo app with a controlled form, add, toggle, delete and a filter. No tutorial, no copy-paste from an old repo. If you cannot do this in 45 minutes, that is the finding, and it is worth knowing now." } },
+
+  { d:"2026-12-22", t:"Stack, Deque, Queue, PriorityQueue",
+    dsa:{ mins:"55 min",
+      pat:"Four containers, one day. Declare each from memory before you look at the problem.",
+      ps:[["Valid Parentheses",20,"E","valid-parentheses"],["Last Stone Weight",1046,"E","last-stone-weight"],["Min Stack",155,"M","min-stack"],["Implement Queue using Stacks",232,"E","implement-queue-using-stacks"],["Kth Largest Element in an Array",215,"M","kth-largest-element-in-an-array"]],
+      drill:"<code>Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;()</code> with push/pop/peek, and why you use it instead of the legacy <code>Stack</code> · <code>Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;()</code> with offer/poll/peek · <code>new PriorityQueue&lt;&gt;(Comparator.reverseOrder())</code> and <code>new PriorityQueue&lt;&gt;((a,b) -&gt; b[1]-a[1])</code> · remember Java's heap is a min-heap by default." },
+    mern:{ mins:"60 min", topic:"React hooks, properly",
+      revise:"react.dev — <i>Synchronizing with Effects</i> and then <i>You Might Not Need an Effect</i>. The second one is the interview question. Dependency arrays, cleanup functions, <code>useRef</code>, <code>useMemo</code> vs <code>useCallback</code>, the rules of hooks.",
+      practice:"Write <code>useDebounce(value, ms)</code> and <code>useFetch(url)</code> with loading, error and an <code>AbortController</code>. Then drop <code>useDebounce</code> into the Listhub search box for real." } },
+
+  { d:"2026-12-23", t:"Recursion, linked lists, and writing your own node class",
+    dsa:{ mins:"55 min",
+      pat:"Type out <code>ListNode</code> and <code>TreeNode</code> from memory before you start. In a real OA nobody hands them to you.",
+      ps:[["Reverse Linked List",206,"E","reverse-linked-list"],["Merge Two Sorted Lists",21,"E","merge-two-sorted-lists"],["Middle of the Linked List",876,"E","middle-of-the-linked-list"],["Maximum Depth of Binary Tree",104,"E","maximum-depth-of-binary-tree"],["Invert Binary Tree",226,"E","invert-binary-tree"]],
+      drill:"Solve #206 twice — once iteratively with <code>prev/curr/next</code>, once recursively — and be able to explain which you would write in an interview and why. The dummy-head pattern for any time the head itself can change. Base case before recursive case, every time." },
+    mern:{ mins:"60 min", topic:"Node and Express from an empty folder",
+      revise:"Express docs — <i>Writing middleware</i> and <i>Error handling</i>. The request lifecycle, <code>next()</code>, Router mounting, body parsing, and why an async route's throw never reaches your error handler without a wrapper.",
+      practice:"Empty folder, 45 minutes: an Express server with four CRUD routes, one validation middleware, one central error handler, and an async wrapper. No copying from Listhub. You have written this five times — prove you can still write it once." } },
+
+  { d:"2026-12-24", t:"Timed mixed set, then switch languages", tag:"Week 1 checkpoint",
+    dsa:{ mins:"60 min, on a clock",
+      pat:"Five problems, one hour, no autocomplete help and no editor hints. This is a dress rehearsal, not practice.",
+      ps:[["Move Zeroes",283,"E","move-zeroes"],["Best Time to Buy and Sell Stock",121,"E","best-time-to-buy-and-sell-stock"],["Single Number",136,"E","single-number"],["Plus One",66,"E","plus-one"],["Climbing Stairs",70,"E","climbing-stairs"]],
+      drill:"When the hour is up, re-solve any two of them in JavaScript: <code>Map</code>, <code>Set</code>, <code>arr.sort((a,b)=&gt;a-b)</code>, spread, destructuring, <code>reduce</code>. Some MERN screens hand you a JS-only editor. Then write down the three syntax things you still had to look up this week — those three go on a sticky note above your desk." },
+    mern:{ mins:"60 min", topic:"MongoDB and Mongoose",
+      revise:"Mongoose docs — <i>Queries</i> and <i>Populate</i>. Schema and model, query operators, <code>populate</code>, <code>lean()</code>, and what an index actually does.",
+      practice:"Open Listhub's models and read every schema line by line. Then write five queries by hand in <code>mongosh</code> against your own data: a filter, a sort, a projection, a populate, a count. No Compass clicking — type them." } }
+]},
+
+{
+  n:"02", name:"Full DSA revision", range:"Fri 25 Dec – Sun 24 Jan · 31 days",
+  goal:"One pattern per day, four problems each, roughly 90 minutes. Thursdays are mock OAs under exam conditions. Every evening pulls apart one piece of your own resume — because an interviewer who reads “RAG pipeline on Atlas Vector Search” will spend twenty minutes there, and you built it a year ago.",
+  days:[
+  { d:"2026-12-25", t:"Two pointers, part one",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Sorted input plus a pair or triplet target means two pointers, not a hash map. Skip duplicates by advancing while the next value is equal.",
+      ps:[["Valid Palindrome II",680,"E","valid-palindrome-ii"],["Two Sum II — Input Array Is Sorted",167,"M","two-sum-ii-input-array-is-sorted"],["3Sum",15,"M","3sum"],["Container With Most Water",11,"M","container-with-most-water"]] },
+    mern:{ mins:"60 min", topic:"Second Brain: get the whole shape back in your head",
+      revise:"Read your own repository top to bottom. Every folder, every file name, every env var. You wrote it between January and May — treat it as someone else's code today.",
+      practice:"On paper, draw the full path of one question: browser → API route → auth middleware → embedding call → Atlas <code>$vectorSearch</code> → Gemini prompt → answer with citation. Then write a ten-line spoken pitch and say it out loud twice." } },
+
+  { d:"2026-12-26", t:"Two pointers, part two",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Three pointers for partitioning (Dutch national flag). For trapping water, either prefix-max from both ends, or two pointers always moving the smaller side.",
+      ps:[["Remove Duplicates from Sorted Array",26,"E","remove-duplicates-from-sorted-array"],["Sort Colors",75,"M","sort-colors"],["3Sum Closest",16,"M","3sum-closest"],["Trapping Rain Water",42,"H","trapping-rain-water"]] },
+    mern:{ mins:"60 min", topic:"Authentication, the part they always dig into",
+      revise:"JWT structure (header.payload.signature), signing versus encryption, access versus refresh tokens, bcrypt salt rounds and why cost matters, httpOnly cookie versus localStorage and the XSS/CSRF trade-off between them.",
+      practice:"Trace your own login request line by line and write down every file it touches. Then answer in writing: <i>where do you store the token and why</i>, and <i>what exactly happens when it expires</i>. Both projects use JWT, so you will be asked." } },
+
+  { d:"2026-12-27", t:"Sliding window, fixed size",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> A window plus a frequency map. Grow from the right always; shrink from the left only while the window is invalid.",
+      ps:[["Maximum Average Subarray I",643,"E","maximum-average-subarray-i"],["Longest Substring Without Repeating Characters",3,"M","longest-substring-without-repeating-characters"],["Longest Repeating Character Replacement",424,"M","longest-repeating-character-replacement"],["Find All Anagrams in a String",438,"M","find-all-anagrams-in-a-string"]] },
+    mern:{ mins:"75 min", topic:"RAG internals — the hardest questions on your resume",
+      revise:"What an embedding actually is. Cosine similarity. Chunk size versus overlap and what each one breaks. Why retrieval misses. Re-ranking. Hybrid search.",
+      practice:"Write out full answers to these eight, in a file you keep: What is an embedding? How did you chunk, and why that size? How did you measure the ~70% hit rate? What were the failure cases? How would you get it to 85%? Why vector search over plain text search? What happens at a hundred times the notes? Why RAG instead of fine-tuning?" } },
+
+  { d:"2026-12-28", t:"Sliding window, variable size",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Same skeleton as yesterday, but the answer is the smallest or largest valid window, so you record it at a different moment. Get that moment right.",
+      ps:[["Minimum Size Subarray Sum",209,"M","minimum-size-subarray-sum"],["Permutation in String",567,"M","permutation-in-string"],["Max Consecutive Ones III",1004,"M","max-consecutive-ones-iii"],["Minimum Window Substring",76,"H","minimum-window-substring"]] },
+    mern:{ mins:"60 min", topic:"MongoDB Atlas Vector Search, hands on",
+      revise:"The <code>$vectorSearch</code> stage, the index definition JSON, <code>numCandidates</code> versus <code>limit</code>, pre-filtering, approximate versus exact nearest neighbour, and how long an index takes to build.",
+      practice:"Open Atlas and run three <code>$vectorSearch</code> aggregations directly against your real collection. Change <code>numCandidates</code> and watch recall and latency move. Write the numbers down — a candidate who has measured this is in a different category from one who has only read about it." } },
+
+  { d:"2026-12-29", t:"Prefix sums and hashing",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> To count subarrays with some property, keep a running prefix sum and a HashMap of prefixes already seen, seeded with <code>{0: 1}</code>. That seed is the bug people ship.",
+      ps:[["Range Sum Query — Immutable",303,"E","range-sum-query-immutable"],["Subarray Sum Equals K",560,"M","subarray-sum-equals-k"],["Product of Array Except Self",238,"M","product-of-array-except-self"],["Continuous Subarray Sum",523,"M","continuous-subarray-sum"]] },
+    mern:{ mins:"60 min", topic:"Socket.IO and real-time sync",
+      revise:"WebSocket versus polling versus server-sent events, rooms and namespaces, the connection lifecycle, reconnection, and what breaks when you run two server instances.",
+      practice:"Trace Second Brain's sync events end to end. Open two tabs, watch the frames in Network → WS, and write down the exact event names you emit and who listens to each. “I used Socket.IO” is not an answer; naming your own events is." } },
+
+  { d:"2026-12-30", t:"Intervals and matrices",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Sort intervals by start to merge, by end to schedule greedily. Matrix problems are about index arithmetic — write the boundaries down before the loop.",
+      ps:[["Insert Interval",57,"M","insert-interval"],["Non-overlapping Intervals",435,"M","non-overlapping-intervals"],["Spiral Matrix",54,"M","spiral-matrix"],["Rotate Image",48,"M","rotate-image"],["Set Matrix Zeroes",73,"M","set-matrix-zeroes"]] },
+    mern:{ mins:"60 min", topic:"Deployment, and the story about something breaking",
+      revise:"Vercel versus Render, env vars and secrets, CORS preflight, cold starts on a free tier, build-time versus runtime environment.",
+      practice:"Open every live link on your resume right now — the portfolio, Second Brain, Listhub, Career Ascent, Home Square. If any is down, fixing it is today's job; an interviewer will click them. Then write your two-minute “something broke in production” story from the Career Ascent payment bug." } },
+
+  { d:"2026-12-31", t:"Mock OA #1 — arrays, strings, hashing", tag:"Mock OA",
+    dsa:{ mins:"90 min, exam conditions",
+      pat:"Phone in another room. No hints, no editor help, no looking anything up. Three unseen mediums in ninety minutes, then a post-mortem: did you lose time on the idea, the syntax, or the edge cases?",
+      ps:[["Group Anagrams",49,"M","group-anagrams"],["Top K Frequent Elements",347,"M","top-k-frequent-elements"],["Longest Consecutive Sequence",128,"M","longest-consecutive-sequence"]],
+      drill:"Afterwards: re-solve two problems you starred this week, from blank." },
+    mern:{ mins:"60 min", topic:"The Second Brain write-up",
+      revise:"",
+      practice:"Refresh the write-up you already link from your resume. Add the architecture diagram you drew on 25 December. Then record yourself explaining the project for three minutes, watch it back once, and note the two places you waffled. Those two places are what you rehearse." } },
+
+  { d:"2027-01-01", t:"Binary search, the core shape",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Use <code>lo + (hi-lo)/2</code>. Decide the invariant before you write the loop — either <code>lo &lt;= hi</code> with <code>mid ± 1</code>, or <code>lo &lt; hi</code> with <code>hi = mid</code>. Mixing the two is where the infinite loop comes from.",
+      ps:[["Binary Search",704,"E","binary-search"],["Search Insert Position",35,"E","search-insert-position"],["Search a 2D Matrix",74,"M","search-a-2d-matrix"],["Search in Rotated Sorted Array",33,"M","search-in-rotated-sorted-array"]] },
+    mern:{ mins:"60 min", topic:"Listhub: get the whole shape back in your head",
+      revise:"Read the repository top to bottom, the same way you did Second Brain on 25 December.",
+      practice:"Architecture diagram on paper, then a ten-line spoken pitch, said out loud twice. Listhub is the older project, so it is the one you will blank on." } },
+
+  { d:"2027-01-02", t:"Binary search on the answer",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> If you can write a monotonic <code>boolean feasible(x)</code>, binary search the answer range instead of the array. This is the single most common “hard-looking but easy” OA problem.",
+      ps:[["Find Minimum in Rotated Sorted Array",153,"M","find-minimum-in-rotated-sorted-array"],["Koko Eating Bananas",875,"M","koko-eating-bananas"],["Capacity To Ship Packages Within D Days",1011,"M","capacity-to-ship-packages-within-d-days"],["Median of Two Sorted Arrays",4,"H","median-of-two-sorted-arrays"]] },
+    mern:{ mins:"60 min", topic:"OAuth 2.0 — Listhub's Google login",
+      revise:"The authorization code flow step by step, what Google actually returns, the <code>state</code> parameter and the CSRF attack it stops, PKCE, ID token versus access token, and account linking by verified email.",
+      practice:"Draw the full redirect flow from memory, no reference. Then open your own code and check whether you validate <code>state</code>. If you do not, that is today's commit — and it is also a very good thing to be able to say you found and fixed." } },
+
+  { d:"2027-01-03", t:"Linked lists, part one",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Fast and slow pointers solve cycle detection, the middle node, and nth-from-end. Use a dummy head any time the head itself can change.",
+      ps:[["Linked List Cycle",141,"E","linked-list-cycle"],["Palindrome Linked List",234,"E","palindrome-linked-list"],["Linked List Cycle II",142,"M","linked-list-cycle-ii"],["Remove Nth Node From End of List",19,"M","remove-nth-node-from-end-of-list"]] },
+    mern:{ mins:"60 min", topic:"Hardening an API",
+      revise:"express-validator, rate limiting and why you tier it, helmet, a real CORS config, NoSQL injection through operator objects, XSS, and keeping secrets out of the repo.",
+      practice:"Add <code>helmet</code> and <code>express-mongo-sanitize</code> to Listhub. Then try to break your own login by sending <code>{\"email\": {\"$gt\": \"\"}}</code> as the payload. Commit the fix. Your resume says you hardened eight endpoints — make that still true." } },
+
+  { d:"2027-01-04", t:"Linked lists, part two",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Harder list problems are compositions: reorder is find-middle + reverse + merge. Spot the three pieces and each one is easy.",
+      ps:[["Add Two Numbers",2,"M","add-two-numbers"],["Reorder List",143,"M","reorder-list"],["Copy List with Random Pointer",138,"M","copy-list-with-random-pointer"],["Merge k Sorted Lists",23,"H","merge-k-sorted-lists"]] },
+    mern:{ mins:"60 min", topic:"The MongoDB aggregation pipeline",
+      revise:"<code>$match</code>, <code>$group</code>, <code>$project</code>, <code>$sort</code>, <code>$lookup</code>, <code>$unwind</code>, <code>$addFields</code>, <code>$facet</code> — and why <code>$match</code> belongs first.",
+      practice:"Rewrite Listhub's vote-count sorting pipeline, and add a <code>$facet</code> that returns the page of results and the total count in a single round trip instead of two queries. Measure before and after." } },
+
+  { d:"2027-01-05", t:"Stacks",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> A stack is for “match the most recent thing” and for deferred decisions. If a problem needs the previous unresolved element, reach for it.",
+      ps:[["Evaluate Reverse Polish Notation",150,"M","evaluate-reverse-polish-notation"],["Generate Parentheses",22,"M","generate-parentheses"],["Daily Temperatures",739,"M","daily-temperatures"],["Car Fleet",853,"M","car-fleet"]] },
+    mern:{ mins:"60 min", topic:"REST API design",
+      revise:"The status codes that actually matter — 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500 — plus idempotency, offset versus cursor pagination, versioning, and one consistent error shape across every route.",
+      practice:"Audit all eight Listhub endpoints against that list. Make a four-column table: endpoint, method, codes it returns now, codes it should return. Fix the two worst. The table itself is a good thing to show an interviewer." } },
+
+  { d:"2027-01-06", t:"Monotonic stacks and heaps",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> A monotonic decreasing stack answers “next greater element” in one pass. Two heaps, max on the left and min on the right, give you a running median.",
+      ps:[["Next Greater Element I",496,"E","next-greater-element-i"],["K Closest Points to Origin",973,"M","k-closest-points-to-origin"],["Find Median from Data Stream",295,"H","find-median-from-data-stream"],["Largest Rectangle in Histogram",84,"H","largest-rectangle-in-histogram"]] },
+    mern:{ mins:"60 min", topic:"Indexes and query performance",
+      revise:"Single versus compound indexes, the equality-sort-range rule for ordering index keys, covered queries, and reading <code>explain(\"executionStats\")</code> — specifically <code>totalDocsExamined</code> against <code>nReturned</code>.",
+      practice:"Run <code>.explain(\"executionStats\")</code> on Listhub's three heaviest queries. Add one compound index. Record docs examined before and after. That ratio, with real numbers, is a resume bullet you do not have yet." } },
+
+  { d:"2027-01-07", t:"Mock OA #2 — binary search, lists, stacks", tag:"Mock OA",
+    dsa:{ mins:"90 min, exam conditions",
+      pat:"Same rules as last Thursday. Three unseen mediums, ninety minutes, nothing looked up. Then the post-mortem.",
+      ps:[["Find Peak Element",162,"M","find-peak-element"],["Swap Nodes in Pairs",24,"M","swap-nodes-in-pairs"],["Asteroid Collision",735,"M","asteroid-collision"]],
+      drill:"Afterwards: re-solve two starred problems from blank." },
+    mern:{ mins:"60 min", topic:"Postman and debugging",
+      revise:"",
+      practice:"Build a Postman collection covering every Listhub endpoint, with an environment and a saved auth token so the whole thing runs in one click. Export it into the repo. This doubles as your live demo when someone asks to see the API." } },
+
+  { d:"2027-01-08", t:"Tree traversals",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> BFS is a queue plus <code>int size = q.size()</code> at the top of each level — that line is what separates levels. DFS is recursion, or an explicit stack when they ask for iterative.",
+      ps:[["Binary Tree Inorder Traversal",94,"E","binary-tree-inorder-traversal"],["Binary Tree Level Order Traversal",102,"M","binary-tree-level-order-traversal"],["Binary Tree Zigzag Level Order Traversal",103,"M","binary-tree-zigzag-level-order-traversal"],["Binary Tree Right Side View",199,"M","binary-tree-right-side-view"]] },
+    mern:{ mins:"75 min", topic:"Career Ascent: the enrollment and payment state machine",
+      revise:"Every state and every transition from signup to certified — enrollment, payment, verification, certificate issuance, the admin view.",
+      practice:"Draw the state diagram, including the out-of-order transition bug you fixed. Then write the STAR story out properly: the situation, your task, exactly what you did, and the result, with the real symptom and the real fix. This is your strongest interview story. It deserves to be written down rather than improvised at the desk." } },
+
+  { d:"2027-01-09", t:"Tree recursion",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Return one value up the call stack while tracking a different answer in a field. Diameter and maximum path sum are the same shape — learn one and you have both.",
+      ps:[["Balanced Binary Tree",110,"E","balanced-binary-tree"],["Diameter of Binary Tree",543,"E","diameter-of-binary-tree"],["Lowest Common Ancestor of a Binary Tree",236,"M","lowest-common-ancestor-of-a-binary-tree"],["Binary Tree Maximum Path Sum",124,"H","binary-tree-maximum-path-sum"]] },
+    mern:{ mins:"60 min", topic:"Payments, end to end",
+      revise:"Order creation → checkout → webhook → signature verification → fulfilment. Why you never trust the client callback, what an idempotency key is for, and how you survive the same webhook arriving twice.",
+      practice:"From memory, write out every step of the payment flow you shipped at Career Ascent and mark the points where it could double-charge or issue a certificate twice. Then say what you would add today. Shipping payments as a student is rare — be able to talk about it like someone who owned it." } },
+
+  { d:"2027-01-10", t:"Binary search trees",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> In-order traversal of a BST is sorted. Almost every BST problem is that one fact, applied.",
+      ps:[["Search in a Binary Search Tree",700,"E","search-in-a-binary-search-tree"],["Validate Binary Search Tree",98,"M","validate-binary-search-tree"],["Kth Smallest Element in a BST",230,"M","kth-smallest-element-in-a-bst"],["Lowest Common Ancestor of a BST",235,"M","lowest-common-ancestor-of-a-binary-search-tree"]] },
+    mern:{ mins:"60 min", topic:"How React actually re-renders",
+      revise:"Reconciliation, why keys matter and what breaks with index keys, what triggers a re-render, <code>React.memo</code>, <code>useMemo</code> versus <code>useCallback</code>, and when optimising is the wrong move.",
+      practice:"Open Second Brain with the React DevTools Profiler. Find one component re-rendering when it should not. Fix it. Screenshot the flamegraph before and after — a concrete performance story beats a general claim every time." } },
+
+  { d:"2027-01-11", t:"Building and serialising trees",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Preorder gives you the root, inorder splits left from right. Serialisation is just a traversal that writes nulls down too.",
+      ps:[["Subtree of Another Tree",572,"E","subtree-of-another-tree"],["Count Good Nodes in Binary Tree",1448,"M","count-good-nodes-in-binary-tree"],["Construct Binary Tree from Preorder and Inorder Traversal",105,"M","construct-binary-tree-from-preorder-and-inorder-traversal"],["Serialize and Deserialize Binary Tree",297,"H","serialize-and-deserialize-binary-tree"]] },
+    mern:{ mins:"60 min", topic:"State management, and when you don't need it",
+      revise:"Context API and why it re-renders everything below it, the reducer pattern, when Zustand or Redux actually earns its place, and the distinction between server state and client state that React Query is built on.",
+      practice:"Find the longest prop-drilling chain in Second Brain and refactor it into a context. Then write down what got <i>worse</i> as well as what got better. Interviewers notice when you can argue both sides of your own decision." } },
+
+  { d:"2027-01-12", t:"Tries, and the backtracking template",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Choose, recurse, un-choose. Write the template once today and commit it to memory — after that only the constraint changes.",
+      ps:[["Implement Trie (Prefix Tree)",208,"M","implement-trie-prefix-tree"],["Subsets",78,"M","subsets"],["Permutations",46,"M","permutations"],["Combination Sum",39,"M","combination-sum"]] },
+    mern:{ mins:"60 min", topic:"Routing and protected routes",
+      revise:"React Router v6 — nested routes, <code>Outlet</code>, <code>useNavigate</code>, protected route patterns, and redirecting back to where the user was after login.",
+      practice:"In a blank project, 40 minutes: a protected route and a role-based route (user versus admin), written from scratch. Both of your apps have auth, so this is the thing you are most likely to be asked to code live." } },
+
+  { d:"2027-01-13", t:"Backtracking, the harder half",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Same template as yesterday. The work is in pruning early and restoring state exactly — an un-choose you forget is the classic bug.",
+      ps:[["Letter Combinations of a Phone Number",17,"M","letter-combinations-of-a-phone-number"],["Word Search",79,"M","word-search"],["Palindrome Partitioning",131,"M","palindrome-partitioning"],["N-Queens",51,"H","n-queens"]] },
+    mern:{ mins:"60 min", topic:"Next.js — Home Square Studios and your portfolio",
+      revise:"CSR, SSR, SSG and ISR, and when each is the right call; the App Router; server versus client components; the <code>metadata</code> API; image optimisation.",
+      practice:"Add proper metadata — title, description, Open Graph image — to every page of my-website-i48d.vercel.app. Run Lighthouse and push SEO and Accessibility above 90. Your portfolio is the first link a recruiter clicks." } },
+
+  { d:"2027-01-14", t:"Mock OA #3 — trees and backtracking", tag:"Mock OA",
+    dsa:{ mins:"90 min, exam conditions",
+      pat:"Three unseen mediums, ninety minutes, nothing looked up.",
+      ps:[["Path Sum II",113,"M","path-sum-ii"],["Combination Sum II",40,"M","combination-sum-ii"],["All Nodes Distance K in Binary Tree",863,"M","all-nodes-distance-k-in-binary-tree"]],
+      drill:"Afterwards: re-solve two starred problems from blank." },
+    mern:{ mins:"45 min", topic:"Halfway checkpoint",
+      revise:"",
+      practice:"Read your resume out loud, one bullet at a time. After each, ask: could I talk about this for two minutes without hesitating? Mark every bullet where the answer is no. Those marks are your work for next week — and if any bullet is one you can no longer defend at all, this is the moment to change the wording, not in the interview." } },
+
+  { d:"2027-01-15", t:"Graphs on a grid",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Four directions as an <code>int[][] dirs</code>. Mark visited as you push, never as you pop. Multi-source BFS means pushing every source before the first poll.",
+      ps:[["Number of Islands",200,"M","number-of-islands"],["Max Area of Island",695,"M","max-area-of-island"],["Rotting Oranges",994,"M","rotting-oranges"],["Clone Graph",133,"M","clone-graph"]] },
+    mern:{ mins:"60 min", topic:"Project upgrade — write the spec",
+      revise:"",
+      practice:"Pick one upgrade to Second Brain that is worth talking about. Recommended: <b>hybrid search</b> — run Atlas <code>$search</code> keyword results alongside <code>$vectorSearch</code> and fuse them with reciprocal rank fusion. Alternative: a re-ranking pass over the top 20 hits. Write a one-page spec today: what, why, and how you will measure whether it worked." } },
+
+  { d:"2027-01-16", t:"Topological sort",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> “Can this be ordered” or “is there a cycle” in a directed graph means Kahn's algorithm with in-degrees, or DFS with three colours. Know both.",
+      ps:[["Number of Provinces",547,"M","number-of-provinces"],["Course Schedule",207,"M","course-schedule"],["Course Schedule II",210,"M","course-schedule-ii"],["Pacific Atlantic Water Flow",417,"M","pacific-atlantic-water-flow"]] },
+    mern:{ mins:"75 min", topic:"Build day 1 of 3",
+      revise:"",
+      practice:"Start the retrieval change behind a feature flag so the live demo never breaks. Commit at the end of the session, however far you get." } },
+
+  { d:"2027-01-17", t:"Union-Find and shortest paths",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Union-Find with path compression and union by rank is about twenty lines — memorise it outright. Dijkstra is BFS with a PriorityQueue of <code>(distance, node)</code>.",
+      ps:[["Surrounded Regions",130,"M","surrounded-regions"],["Redundant Connection",684,"M","redundant-connection"],["Number of Operations to Make Network Connected",1319,"M","number-of-operations-to-make-network-connected"],["Network Delay Time",743,"M","network-delay-time"]] },
+    mern:{ mins:"75 min", topic:"Build day 2 of 3",
+      revise:"",
+      practice:"Keep going. Commit at the end of the session." } },
+
+  { d:"2027-01-18", t:"Dynamic programming, one dimension",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Say the recurrence out loud before writing any code. Then memoise it. Then flatten it into a table. Then shrink the space. Four steps, every time, in that order.",
+      ps:[["Climbing Stairs",70,"E","climbing-stairs"],["House Robber",198,"M","house-robber"],["House Robber II",213,"M","house-robber-ii"],["Coin Change",322,"M","coin-change"]] },
+    mern:{ mins:"75 min", topic:"Build day 3 of 3 — deploy it",
+      revise:"",
+      practice:"Finish, merge the flag, deploy to production, and confirm the live link still works on a phone." } },
+
+  { d:"2027-01-19", t:"Dynamic programming, one dimension continued",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> When the state is “index plus something I am carrying”, that something is your second dimension. Name it before you code.",
+      ps:[["Word Break",139,"M","word-break"],["Longest Increasing Subsequence",300,"M","longest-increasing-subsequence"],["Maximum Product Subarray",152,"M","maximum-product-subarray"],["Partition Equal Subset Sum",416,"M","partition-equal-subset-sum"]] },
+    mern:{ mins:"60 min", topic:"Measure it, then rewrite the bullet",
+      revise:"",
+      practice:"Run your evaluation set against the new retrieval and get the new hit rate. Then rewrite that resume bullet with the real before-and-after figure and update the write-up. A number that moved because you moved it is the most convincing thing you can put on a page." } },
+
+  { d:"2027-01-20", t:"Dynamic programming, two dimensions",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Two strings or a grid means a 2D table. Draw the small case by hand first and fill four cells — the recurrence falls out of the picture.",
+      ps:[["Unique Paths",62,"M","unique-paths"],["Longest Common Subsequence",1143,"M","longest-common-subsequence"],["Edit Distance",72,"M","edit-distance"],["Best Time to Buy and Sell Stock with Cooldown",309,"M","best-time-to-buy-and-sell-stock-with-cooldown"]] },
+    mern:{ mins:"60 min", topic:"Git, and your open-source contributions",
+      revise:"Branching, rebase versus merge, interactive rebase, resolving a conflict without panic, writing a PR description, and taking review well.",
+      practice:"Be ready to talk about both merged TheAlgorithms/Java PRs in detail — what the compilation bug was, how you found it, how the review went. Two PRs in a 65k-star repo is a real differentiator, but only if you can describe them. Then find and claim one more good-first-issue today." } },
+
+  { d:"2027-01-21", t:"Mock OA #4 — graphs and DP", tag:"Mock OA",
+    dsa:{ mins:"90 min, exam conditions",
+      pat:"Three unseen mediums, ninety minutes. This is the one that most resembles a real company OA.",
+      ps:[["Min Cost to Connect All Points",1584,"M","min-cost-to-connect-all-points"],["Target Sum",494,"M","target-sum"],["Shortest Path in Binary Matrix",1091,"M","shortest-path-in-binary-matrix"]],
+      drill:"Afterwards: re-solve two starred problems from blank." },
+    mern:{ mins:"60 min", topic:"Docker, enough to be credible",
+      revise:"Image versus container, Dockerfile layers and caching, <code>.dockerignore</code>, injecting env vars, and <code>docker compose</code> for app plus Mongo.",
+      practice:"Write a Dockerfile for the Listhub backend and a compose file with MongoDB. Get <code>docker compose up</code> working locally. Commit both. It is not on your resume yet and it should be." } },
+
+  { d:"2027-01-22", t:"Greedy",
+    dsa:{ mins:"90 min",
+      pat:"<b>Pattern.</b> Greedy works when a local best choice provably cannot be beaten later. If you cannot argue that in one sentence, it is DP.",
+      ps:[["Maximum Subarray",53,"M","maximum-subarray"],["Jump Game",55,"M","jump-game"],["Jump Game II",45,"M","jump-game-ii"],["Gas Station",134,"M","gas-station"],["Partition Labels",763,"M","partition-labels"]] },
+    mern:{ mins:"60 min", topic:"Core CS — DBMS",
+      revise:"Normalisation through 3NF, ACID, transactions and isolation levels, SQL versus NoSQL trade-offs, B-tree indexes, and joins versus embedding in Mongo.",
+      practice:"Answer in writing: <i>you built both projects on MongoDB — when would you have chosen Postgres instead?</i> This question comes up in almost every MERN interview, and “MongoDB is what I knew” is the answer that loses the offer." } },
+
+  { d:"2027-01-23", t:"Bit manipulation and maths",
+    dsa:{ mins:"75 min",
+      pat:"<b>Pattern.</b> <code>n &amp; (n-1)</code> clears the lowest set bit. XOR cancels pairs. In Java, use <code>&gt;&gt;&gt;</code> when the sign bit must not be dragged along.",
+      ps:[["Number of 1 Bits",191,"E","number-of-1-bits"],["Counting Bits",338,"E","counting-bits"],["Reverse Bits",190,"E","reverse-bits"],["Missing Number",268,"E","missing-number"],["Sum of Two Integers",371,"M","sum-of-two-integers"]] },
+    mern:{ mins:"60 min", topic:"Core CS — operating systems and networking",
+      revise:"Process versus thread, context switching, the four conditions for deadlock, paging. Then TCP versus UDP, the three-way handshake, HTTP/1.1 versus HTTP/2, TLS, and DNS.",
+      practice:"Write out the full “what happens when you type a URL” answer, ending at your own Vercel deployment and your Render backend. Making it specific to your own stack is what makes it memorable instead of recited." } },
+
+  { d:"2027-01-24", t:"Full revision day — clear the re-solve list", tag:"Revision day",
+    dsa:{ mins:"2–3 hours",
+      pat:"No new problems today. Re-solve ten starred problems from blank, no notes, timed. Anything you cannot finish in 25 minutes goes on the list for 31 January.",
+      ps:[],
+      drill:"Then skim every pattern note in this plan, from 25 December to yesterday, and say each pattern out loud in one sentence. If you cannot, open that day and re-solve one problem from it." },
+    mern:{ mins:"60 min", topic:"Core CS — Java and OOP",
+      revise:"The collections framework, HashMap internals (buckets, hashing, treeification at eight entries), the <code>equals</code>/<code>hashCode</code> contract, checked versus unchecked exceptions, abstract class versus interface, and SOLID.",
+      practice:"Answer two questions in writing: <i>what happens if you use a mutable object as a HashMap key</i>, and <i>why must you override hashCode whenever you override equals</i>. You are four-star on HackerRank Java — these are the questions that check whether that means anything." } }
+]},
+
+{
+  n:"03", name:"Interview shape", range:"Mon 25 Jan – Mon 1 Feb · 8 days",
+  goal:"The problems are solved. What is left is saying them out loud, defending your own projects under pressure, and getting the applications out. Two problems a day keeps the hands warm; the real work this week is rehearsal.",
+  days:[
+  { d:"2027-01-25", t:"Project grill: Second Brain",
+    dsa:{ mins:"45 min",
+      pat:"Open your LeetCode tag statistics, find your two weakest tags, and do one medium from each. Not a random problem — your weakest.",
+      ps:[],
+      drill:"Two mediums from the tags where your solved count is lowest." },
+    mern:{ mins:"75 min", topic:"Forty-five minutes of self-interrogation, recorded",
+      revise:"",
+      practice:"Record yourself answering, out loud and without notes: Why RAG and not fine-tuning? Walk me through one query end to end. What is your chunking strategy and why? What happens when the notes cannot answer the question? What does a query cost? How would you scale it to ten thousand users? What would you rebuild if you started again? Then watch it back at 1.5× and note every hesitation." } },
+
+  { d:"2027-01-26", t:"Project grill: Listhub and Career Ascent",
+    dsa:{ mins:"45 min",
+      pat:"Two mediums from your third and fourth weakest tags.",
+      ps:[],
+      drill:"Two mediums, chosen the same way as yesterday." },
+    mern:{ mins:"75 min", topic:"Same drill, the other two projects",
+      revise:"",
+      practice:"Recorded, out loud: Why offer OAuth and email/password both? How does automatic account linking work, and what stops someone hijacking an account with it? How did you find the out-of-order payment bug? What was it like shipping with a four-person founding team? What would you do differently? And the one everybody asks: what was the hardest bug you have fixed?" } },
+
+  { d:"2027-01-27", t:"System design, at the level you'll be asked",
+    dsa:{ mins:"45 min",
+      pat:"Two mediums, mixed tags, timed at 20 minutes each.",
+      ps:[],
+      drill:"Two mediums under a clock." },
+    mern:{ mins:"75 min", topic:"Designing something you already understand",
+      revise:"URL shortener, rate limiter, notification service. Load balancing, caching layers, read replicas versus sharding, CDN. Enough to reason, not enough to bluff.",
+      practice:"On paper, in 40 minutes: design Second Brain for a hundred thousand users. Where does the embedding happen? What do you cache? What falls over first? This is the most likely design question you will get, because it is your own project and the interviewer will have just read about it." } },
+
+  { d:"2027-01-28", t:"Mock OA #5 — full length", tag:"Mock OA",
+    dsa:{ mins:"2 hours, exam conditions",
+      pat:"Two hours, phone in another room, no tabs open. Use a LeetCode virtual contest you have not attempted — it is the closest thing to the real feeling, including the clock anxiety.",
+      ps:[],
+      drill:"Then a full post-mortem in writing: what cost you time? Reading the problem? Choosing the approach? Syntax? Edge cases? Whatever appears twice across your five mock OAs is the thing to fix in the three days you have left." },
+    mern:{ mins:"30 min", topic:"Light evening",
+      revise:"",
+      practice:"Rest. Re-read your STAR stories once before bed and leave it there." } },
+
+  { d:"2027-01-29", t:"Mock interview — out loud",
+    dsa:{ mins:"60 min",
+      pat:"Two problems solved out loud with someone listening, or recorded. State the brute force, state the complexity, state the better idea, then code while narrating.",
+      ps:[],
+      drill:"The skill being tested today is narration, not solving. Most people who fail a technical interview could already solve the problem in silence." },
+    mern:{ mins:"60 min", topic:"Rapid fire",
+      revise:"",
+      practice:"Twenty MERN questions, answered out loud in under sixty seconds each: event loop, closures, <code>this</code>, prototypal inheritance, JWT, CORS, middleware, virtual DOM, keys, useEffect cleanup, SSR versus CSR, indexes, aggregation, REST codes, rate limiting, sessions versus tokens, SQL versus NoSQL, promise versus callback, debounce versus throttle, and what an embedding is. If one takes more than sixty seconds, write it down and redo it tomorrow." } },
+
+  { d:"2027-01-30", t:"Resume, GitHub, LinkedIn",
+    dsa:{ mins:"30 min",
+      pat:"Light day. Three easies to keep the hands warm — do not break the streak.",
+      ps:[["Best Time to Buy and Sell Stock",121,"E","best-time-to-buy-and-sell-stock"],["Valid Anagram",242,"E","valid-anagram"],["Merge Two Sorted Lists",21,"E","merge-two-sorted-lists"]] },
+    mern:{ mins:"2 hours", topic:"The surfaces a recruiter actually sees",
+      revise:"",
+      practice:"Update the resume with everything that changed in six weeks: the new retrieval hit rate, Docker, the extra PR, the security fixes. Pin your three best repositories on GitHub and give each a real README — architecture diagram, screenshots, live link, how to run it locally. Rewrite your LinkedIn headline and About section. Then click every link on the resume one more time." } },
+
+  { d:"2027-01-31", t:"Close the gaps",
+    dsa:{ mins:"2 hours",
+      pat:"Re-solve everything still starred until the list is empty. If a problem has survived six weeks of starring, write its pattern on a card and keep the card.",
+      ps:[],
+      drill:"Clear the re-solve list to zero." },
+    mern:{ mins:"60 min", topic:"The non-technical half",
+      revise:"",
+      practice:"Write your ninety-second answer to “tell me about yourself” — final year, MERN and TypeScript, shipped a paid ed-tech platform with payments, built a RAG system, two merged PRs in a 65k-star repo. Then five questions to ask them. Then three stories ready to go: the hardest bug, working with the founding team, and something you taught yourself quickly." } },
+
+  { d:"2027-02-01", t:"Apply day", tag:"Day one",
+    dsa:{ mins:"45 min",
+      pat:"Two problems a day from here on, forever. The plan does not end today — it just stops being the main thing.",
+      ps:[],
+      drill:"Two mediums, any tag. Keep the streak alive." },
+    mern:{ mins:"2 hours", topic:"Thirty companies, ten applications",
+      revise:"",
+      practice:"Build the target list: thirty companies — ten reach, fifteen realistic, five safe. Apply to ten of them today, then five a day every day after. Referrals beat portals, so message one person per company where you can. You have been ready since about the middle of January; today is just the day you start acting like it." } }
+]}
+];
+
+/* ============================ STATE ============================ */
+const DAY_INDEX = {};
+const ALL_DAYS = [];
+let planIdx = 0;
+for (const ph of PHASES) for (const dy of ph.days){ planIdx++; dy.idx = planIdx; dy.phase = ph.n; DAY_INDEX[dy.d] = dy; ALL_DAYS.push(dy); }
+
+function itemKeys(dy){
+  const ks = [];
+  (dy.dsa.ps||[]).forEach((p,i)=>ks.push(dy.d+"|p"+i));
+  if (dy.dsa.drill || !(dy.dsa.ps||[]).length) ks.push(dy.d+"|dsa");
+  if (dy.mern.revise) ks.push(dy.d+"|rev");
+  ks.push(dy.d+"|prac");
+  return ks;
+}
+ALL_DAYS.forEach(dy=>{ dy.keys = itemKeys(dy); });
+
+const TOTAL_ITEMS = ALL_DAYS.reduce((s,d)=>s+d.keys.length,0);
+const TOTAL_PROBLEMS = ALL_DAYS.reduce((s,d)=>s+(d.dsa.ps||[]).length,0);
+const LS_KEY = "readyByFeb1.v1";
+
+let state = {};          /* dayId -> {done:{}, star:{}, note:"", t:ms} */
+let dbRef = null, uid = null, writeTimers = {}, filter = "all";
+
+function rec(dayId){
+  if(!state[dayId]) state[dayId] = {done:{}, star:{}, body:{}, note:"", t:0};
+  const r = state[dayId];
+  if(!r.done) r.done = {}; if(!r.star) r.star = {}; if(!r.body) r.body = {};
+  if(typeof r.note!=="string") r.note = "";
+  return r;
+}
+const isDone = k => !!(state[k.split("|")[0]]||{}).done?.[k];
+const isStar = k => !!(state[k.split("|")[0]]||{}).star?.[k];
+const bodyOf = d => (state[d]||{}).body || {};
+
+function mergeRecord(dayId, incoming){
+  if(!incoming || typeof incoming!=="object") return false;
+  const cur = state[dayId];
+  const it = Number(incoming.t)||0;
+  if(cur && (Number(cur.t)||0) >= it) return false;
+  state[dayId] = {done:incoming.done||{}, star:incoming.star||{}, body:incoming.body||{}, note:typeof incoming.note==="string"?incoming.note:"", t:it};
+  return true;
+}
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const o = JSON.parse(raw); if(o && typeof o==="object") state = o; }
+  }catch(e){}
+}
+function saveLocal(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function touch(dayId){
+  rec(dayId).t = Date.now();
+  saveLocal();
+  pushDay(dayId);
+  render();
+}
+function pushDay(dayId){
+  if(!dbRef || !uid) return;
+  clearTimeout(writeTimers[dayId]);
+  writeTimers[dayId] = setTimeout(()=>{
+    const r = state[dayId]; if(!r) return;
+    try{ dbRef.doc("data/users/"+uid+"/"+dayId).set({done:r.done, star:r.star, body:r.body, note:r.note, t:r.t}); }catch(e){}
+  }, 700);
+}
+
+/* ============================ DATES ============================ */
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function parseISO(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function isoOf(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
+function todayISO(){ return isoOf(new Date()); }
+function longDate(s){ const dt = parseISO(s); return WD[dt.getDay()]+" "+dt.getDate()+" "+MO[dt.getMonth()]+" "+dt.getFullYear(); }
+function daysBetween(a,b){ return Math.round((parseISO(b)-parseISO(a))/86400000); }
+
+/* ============================ RENDER ============================ */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let cbSeq = 0;
+
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.4l5.9-.8z" stroke-linejoin="round"/></svg>';
+const LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14.5V19a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 014 19V8a1.5 1.5 0 011.5-1.5H10" stroke-linecap="round"/></svg>';
+
+function bodyChips(d){
+  return '<button type="button" class="bchip train" data-body="'+d+'|train" aria-pressed="false"><span class="tick"></span>Trained</button>'
+       + '<button type="button" class="bchip clean" data-body="'+d+'|clean" aria-pressed="false"><span class="tick"></span>Ate clean</button>';
+}
+function bodyRowHTML(d){ return '<div class="bodyrow">'+bodyChips(d)+'</div>'; }
+
+function dayHTML(dy, opts){
+  opts = opts || {};
+  const dt = parseISO(dy.d);
+  let h = '<article class="day" data-day="'+dy.d+'" '+(opts.focus?'':'id="d-'+dy.d+'"')+'>';
+  if(!opts.focus){
+    h += '<div class="rail">'
+      +  '<span class="dow">'+WD[dt.getDay()]+'</span>'
+      +  '<span class="dnum">'+dt.getDate()+'</span>'
+      +  '<span class="mon">'+MO[dt.getMonth()]+'</span>'
+      +  '<span class="dix">Day '+String(dy.idx).padStart(2,"0")+'</span>'
+      +  '</div>';
+  }
+  h += '<div class="dbody">';
+  if(dy.tag) h += '<span class="tagpill">'+esc(dy.tag)+'</span>';
+  h += '<div class="dhead"><h4>'+esc(dy.t)+'</h4><span class="dcount" data-count="'+dy.d+'">0/'+dy.keys.length+'</span></div>';
+
+  /* DSA */
+  h += '<section class="track dsa"><div class="tlabel">DSA · '+esc(dy.dsa.mins)+'</div>';
+  if(dy.dsa.pat) h += '<p class="pat">'+dy.dsa.pat+'</p>';
+  const ps = dy.dsa.ps||[];
+  if(ps.length){
+    h += '<ul class="plist">';
+    ps.forEach((p,i)=>{
+      const key = dy.d+"|p"+i, id = "cb"+(++cbSeq);
+      h += '<li class="prow">'
+        +  '<input type="checkbox" class="cb" id="'+id+'" data-item="'+key+'">'
+        +  '<label class="pname" for="'+id+'">'+esc(p[0])+'</label>'
+        +  '<span class="pno">#'+p[1]+'</span>'
+        +  '<span class="pill '+p[2]+'">'+p[2]+'</span>'
+        +  '<button class="star" data-star="'+key+'" aria-pressed="false" aria-label="Star '+esc(p[0])+' for re-solving" title="Star for re-solving">'+STAR_SVG+'</button>'
+        +  '<a class="plink" href="'+LC+p[3]+'/" target="_blank" rel="noopener" aria-label="Open '+esc(p[0])+' on LeetCode" title="Open on LeetCode">'+LINK_SVG+'</a>'
+        +  '</li>';
+    });
+    h += '</ul>';
+  }
+  if(dy.dsa.drill || !ps.length){
+    const id = "cb"+(++cbSeq);
+    h += '<div class="drill"><b>'+(ps.length?'Syntax drill':'Today’s session')+'</b>'
+      +  '<div class="mrow" style="margin-top:0"><input type="checkbox" class="cb" id="'+id+'" data-item="'+dy.d+'|dsa">'
+      +  '<label class="mtxt" for="'+id+'" style="color:inherit">'+(dy.dsa.drill||dy.dsa.pat)+'</label></div></div>';
+  }
+  h += '</section>';
+
+  /* MERN */
+  h += '<section class="track mern"><div class="tlabel">MERN &amp; projects · '+esc(dy.mern.mins)+'</div>'
+    +  '<h5 class="topic">'+esc(dy.mern.topic)+'</h5>';
+  if(dy.mern.revise){
+    const id = "cb"+(++cbSeq);
+    h += '<div class="mrow"><input type="checkbox" class="cb" id="'+id+'" data-item="'+dy.d+'|rev">'
+      +  '<label class="mtxt" for="'+id+'"><b>Revise</b>'+dy.mern.revise+'</label></div>';
+  }
+  const pid = "cb"+(++cbSeq);
+  h += '<div class="mrow"><input type="checkbox" class="cb" id="'+pid+'" data-item="'+dy.d+'|prac">'
+    +  '<label class="mtxt" for="'+pid+'"><b>Practice</b>'+dy.mern.practice+'</label></div>';
+  h += '</section>';
+
+  h += bodyRowHTML(dy.d);
+  h += '<div class="noteline"><textarea rows="1" data-note="'+dy.d+'" placeholder="Notes — what tripped you up?" aria-label="Notes for '+longDate(dy.d)+'"></textarea></div>';
+  h += '</div></article>';
+  return h;
+}
+
+function buildPhases(){
+  let h = "";
+  for(const ph of PHASES){
+    h += '<section class="phase" id="phase-'+ph.n+'">'
+      +  '<div class="phase-head"><div class="phase-num">'+ph.n+'</div>'
+      +  '<div class="phase-txt"><h2>'+esc(ph.name)+'</h2><div class="range">'+esc(ph.range)+'</div><p class="goal">'+esc(ph.goal)+'</p></div>'
+      +  '<div class="phase-meter"><div class="pv" data-pv="'+ph.n+'">0%</div><div class="meter"><i data-pm="'+ph.n+'"></i></div></div>'
+      +  '</div>';
+    for(const dy of ph.days) h += dayHTML(dy);
+    h += '</section>';
+  }
+  document.getElementById("phases").innerHTML = h;
+}
+
+function focusDay(){
+  const t = todayISO();
+  if(DAY_INDEX[t]) return {dy:DAY_INDEX[t], mode:"today"};
+  if(t < ALL_DAYS[0].d) return {dy:ALL_DAYS[0], mode:"soon"};
+  const past = ALL_DAYS.filter(d=>d.d<=t);
+  const nxt = ALL_DAYS.find(d=>d.d>t);
+  return nxt ? {dy:nxt, mode:"next"} : {dy:ALL_DAYS[ALL_DAYS.length-1], mode:"after"};
+}
+
+function buildFocus(){
+  const {dy, mode} = focusDay();
+  const labels = {today:"Today", soon:"Starts tomorrow", next:"Up next", after:"Last day of the plan"};
+  document.getElementById("focusTitle").textContent = labels[mode];
+  document.getElementById("focusWhen").textContent = longDate(dy.d);
+  const n = daysBetween(todayISO(), "2027-02-01");
+  document.getElementById("focusCard").innerHTML =
+    '<div class="fstrip"><b>Day '+String(dy.idx).padStart(2,"0")+' — '+esc(dy.t)+'</b>'
+    + '<span>Phase '+dy.phase+' · '+(n>0? n+' days to apply day' : 'applying now')+'</span></div>'
+    + dayHTML(dy, {focus:true});
+}
+
+/* ---- sync UI from state ---- */
+function render(){
+  document.querySelectorAll("input[data-item]").forEach(el=>{
+    const v = isDone(el.dataset.item);
+    if(el.checked !== v) el.checked = v;
+  });
+  document.querySelectorAll("button[data-body]").forEach(el=>{
+    const [d,k] = el.dataset.body.split("|");
+    const v = bodyOf(d)[k] ? "true" : "false";
+    if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v);
+  });
+  document.querySelectorAll("button[data-star]").forEach(el=>{
+    const v = isStar(el.dataset.star) ? "true" : "false";
+    if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v);
+  });
+  document.querySelectorAll("textarea[data-note]").forEach(el=>{
+    if(document.activeElement === el) return;
+    const v = (state[el.dataset.note]||{}).note || "";
+    if(el.value !== v){ el.value = v; autosize(el); }
+  });
+
+  let doneItems = 0, doneProblems = 0, fullDays = 0;
+  const t = todayISO();
+  const byPhase = {};
+  for(const ph of PHASES) byPhase[ph.n] = {d:0, n:0};
+
+  for(const dy of ALL_DAYS){
+    let dd = 0;
+    for(const k of dy.keys) if(isDone(k)) dd++;
+    doneItems += dd;
+    byPhase[dy.phase].d += dd; byPhase[dy.phase].n += dy.keys.length;
+    (dy.dsa.ps||[]).forEach((p,i)=>{ if(isDone(dy.d+"|p"+i)) doneProblems++; });
+    const complete = dd === dy.keys.length;
+    if(complete) fullDays++;
+    document.querySelectorAll('[data-count="'+dy.d+'"]').forEach(el=>{
+      el.textContent = dd+"/"+dy.keys.length;
+      el.classList.toggle("full", complete);
+    });
+    document.querySelectorAll('.day[data-day="'+dy.d+'"]').forEach(el=>{
+      el.classList.toggle("is-done", complete);
+      el.classList.toggle("is-today", dy.d === t);
+    });
+  }
+
+  const pct = TOTAL_ITEMS ? Math.round(doneItems/TOTAL_ITEMS*100) : 0;
+  document.getElementById("barFill").style.width = pct+"%";
+  document.getElementById("barPct").textContent = pct+"%";
+  for(const ph of PHASES){
+    const b = byPhase[ph.n], p = b.n ? Math.round(b.d/b.n*100) : 0;
+    const pv = document.querySelector('[data-pv="'+ph.n+'"]'), pm = document.querySelector('[data-pm="'+ph.n+'"]');
+    if(pv) pv.textContent = p+"% · "+b.d+"/"+b.n;
+    if(pm) pm.style.width = p+"%";
+  }
+
+  const left = daysBetween(todayISO(), "2027-02-01");
+  document.getElementById("tCountdown").textContent = left > 0 ? left : (left === 0 ? "Today" : "—");
+  document.getElementById("tProblems").innerHTML = doneProblems+'<small> / '+TOTAL_PROBLEMS+'</small>';
+  document.getElementById("tDays").innerHTML = fullDays+'<small> / '+ALL_DAYS.length+'</small>';
+  document.getElementById("tStreak").textContent = streak();
+
+  renderVault();
+  applyFilter();
+  updateStatue();
+}
+
+function streak(){
+  const t = todayISO();
+  const upto = ALL_DAYS.filter(d=>d.d<=t);
+  if(!upto.length) return 0;
+  const full = dy => dy.keys.every(isDone);
+  let i = upto.length-1, s = 0;
+  if(!full(upto[i])) i--;            /* today may still be in progress */
+  while(i>=0 && full(upto[i])){ s++; i--; }
+  return s;
+}
+
+function renderVault(){
+  const items = [];
+  for(const dy of ALL_DAYS){
+    (dy.dsa.ps||[]).forEach((p,i)=>{ if(isStar(dy.d+"|p"+i)) items.push({p, d:dy.d}); });
+  }
+  document.getElementById("vaultCount").textContent = items.length;
+  document.getElementById("vaultEmpty").style.display = items.length ? "none" : "";
+  const ul = document.getElementById("vaultList");
+  const sig = items.map(x=>x.d+x.p[1]).join(",");
+  if(ul.dataset.sig === sig) return;
+  ul.dataset.sig = sig;
+  ul.innerHTML = items.map(x=>{
+    const dt = parseISO(x.d);
+    return '<li><a href="'+LC+x.p[3]+'/" target="_blank" rel="noopener">'+esc(x.p[0])
+      + '<span class="dt">#'+x.p[1]+' · '+dt.getDate()+" "+MO[dt.getMonth()]+'</span></a></li>';
+  }).join("");
+}
+
+function applyFilter(){
+  const t = todayISO();
+  document.querySelectorAll("#phases .day").forEach(el=>{
+    const d = el.dataset.day, dy = DAY_INDEX[d];
+    let show = true;
+    if(filter === "open")    show = !dy.keys.every(isDone);
+    if(filter === "starred") show = (dy.dsa.ps||[]).some((p,i)=>isStar(d+"|p"+i));
+    if(filter === "mock")    show = !!dy.tag;
+    el.classList.toggle("hide", !show);
+  });
+}
+
+function autosize(el){ el.style.height = "auto"; el.style.height = el.scrollHeight+"px"; }
+
+/* ============================ THE STATUE ============================ */
+const cv = document.getElementById("statue"), g2 = cv.getContext("2d");
+let cur = {str:0, mind:0, vit:0, pct:0}, tgt = {str:0, mind:0, vit:0, pct:0}, raf = 0;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STAGES = [[0.07,"uncarved"],[0.18,"blocked out"],[0.32,"rough form"],[0.47,"taking shape"],[0.62,"figure emerging"],[0.76,"modelled"],[0.90,"refined"],[2,"finished work"]];
+
+const clamp01 = v => v<0?0:v>1?1:v;
+const lerp = (a,b,t) => a+(b-a)*t;
+const hx = h => { h=h.replace("#",""); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; };
+const mix = (a,b,t) => { const A=hx(a),B=hx(b); return "rgb("+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(",")+")"; };
+const rgba = (h,a) => "rgba("+hx(h).join(",")+","+a+")";
+const rnd = seed => { let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; };
+const isDark = () => { const t=document.documentElement.getAttribute("data-theme"); return t==="dark" ? true : t==="light" ? false : matchMedia("(prefers-color-scheme: dark)").matches; };
+
+function computeStats(){
+  const t = todayISO();
+  const past = ALL_DAYS.filter(d => d.d <= t);
+  const last14 = past.slice(-14);
+  const cnt = (arr,k) => arr.filter(d => bodyOf(d.d)[k]).length;
+  const trainR = cnt(last14,"train"), cleanR = cnt(last14,"clean");
+  const trainT = cnt(past,"train"),   cleanT = cnt(past,"clean");
+
+  let doneItems = 0, lastTick = null;
+  for(const dy of ALL_DAYS){
+    let any = false;
+    for(const k of dy.keys) if(isDone(k)){ doneItems++; any = true; }
+    if(any && dy.d <= t) lastTick = dy.d;
+  }
+  const str = clamp01(0.42*Math.min(1, trainT/38) + 0.58*Math.min(1, trainR/10));
+  const vit = clamp01(0.38*Math.min(1, cleanT/38) + 0.62*Math.min(1, cleanR/11));
+  const cum = TOTAL_ITEMS ? doneItems/TOTAL_ITEMS : 0;
+  const idle = lastTick ? daysBetween(lastTick, t) : past.length;
+  const rust = Math.min(0.20, Math.max(0, (idle-3)*0.035));
+  const mind = clamp01(cum*(1-rust));
+  const pct = clamp01(0.50*mind + 0.25*str + 0.25*vit);
+  return {str, mind, vit, pct, trainR, cleanR, trainT, cleanT, doneItems, idle, rust, started:past.length};
+}
+
+function drawStatue(s){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.max(200, Math.round(cv.clientWidth || 320));
+  const H = Math.round(W*4/3);
+  if(cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv.style.height = H+"px";
+  }
+  const g = g2, dark = isDark();
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,W,H);
+
+  /* niche */
+  const bg = g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0, dark?"#141d25":"#eef1f4"); bg.addColorStop(1, dark?"#070b0e":"#c9d2d9");
+  g.fillStyle = bg; g.fillRect(0,0,W,H);
+  const lg = g.createRadialGradient(W*0.26,H*0.12,0, W*0.26,H*0.12, H*0.9);
+  lg.addColorStop(0, rgba("#ffffff", dark?0.09:0.5)); lg.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle = lg; g.fillRect(0,0,W,H);
+
+  /* geometry */
+  const plinthY = H*0.878, topY = H*0.082, feetY = plinthY;
+  const figH = feetY-topY, hH = figH/7.6, cxp = W*0.5, sl = 1-s.str;
+  const neckY = topY + hH*(0.98+sl*0.12), shY = topY + hH*(1.34+sl*0.16);
+  const chY = topY + hH*2.12, wsY = topY + hH*3.06, hipY = topY + hH*3.78;
+  const kneeY = topY + hH*5.46, ankY = feetY;
+  const shW = lerp(hH*0.60, hH*1.15, s.str), chW = lerp(hH*0.52, hH*0.90, s.str);
+  const wsW = lerp(hH*0.41, hH*0.55, s.str), hpW = lerp(hH*0.50, hH*0.65, s.str);
+  const nkW = lerp(hH*0.155,hH*0.265,s.str), amW = lerp(hH*0.115,hH*0.230,s.str);
+  const thW = lerp(hH*0.200,hH*0.330,s.str), caW = lerp(hH*0.150,hH*0.245,s.str);
+  const hdRx = hH*0.335, hdRy = hH*0.455, hdY = neckY - hdRy*0.92;
+
+  const L = mix("#d5dadf","#fdf8ee", s.vit), M = mix("#99a3ab","#ddd0b7", s.vit), D = mix("#616c75","#a3907a", s.vit);
+  const grad = g.createLinearGradient(cxp-W*0.26, topY, cxp+W*0.30, feetY);
+  grad.addColorStop(0,L); grad.addColorStop(0.46,M); grad.addColorStop(1,D);
+
+  const limbs = [
+    [[[cxp-shW*0.90, shY+hH*0.12],[cxp-shW*1.08, wsY],[cxp-hpW*1.14, hipY+hH*0.62]], amW*2],
+    [[[cxp+shW*0.90, shY+hH*0.12],[cxp+shW*1.08, wsY],[cxp+hpW*1.14, hipY+hH*0.62]], amW*2],
+    [[[cxp-hpW*0.52, hipY],[cxp-hpW*0.58, kneeY]], thW*2],
+    [[[cxp+hpW*0.52, hipY],[cxp+hpW*0.58, kneeY]], thW*2],
+    [[[cxp-hpW*0.58, kneeY],[cxp-hpW*0.52, ankY]], caW*2],
+    [[[cxp+hpW*0.58, kneeY],[cxp+hpW*0.52, ankY]], caW*2],
+    [[[cxp, hdY+hdRy*0.52],[cxp, shY-hH*0.04]], nkW*2]
+  ];
+  const torsoPath = () => {
+    g.beginPath();
+    g.moveTo(cxp-shW, shY);
+    g.quadraticCurveTo(cxp-chW*1.04, chY, cxp-wsW, wsY);
+    g.quadraticCurveTo(cxp-hpW*0.95, hipY-hH*0.24, cxp-hpW, hipY+hH*0.10);
+    g.lineTo(cxp+hpW, hipY+hH*0.10);
+    g.quadraticCurveTo(cxp+hpW*0.95, hipY-hH*0.24, cxp+wsW, wsY);
+    g.quadraticCurveTo(cxp+chW*1.04, chY, cxp+shW, shY);
+    g.quadraticCurveTo(cxp, shY-hH*0.36, cxp-shW, shY);
+    g.closePath();
+  };
+  const headPath = () => { g.beginPath(); g.ellipse(cxp, hdY, hdRx, hdRy, 0, 0, Math.PI*2); };
+  const traceLimbs = w => { for(const [pts,lw] of limbs){ g.lineWidth = w==null?lw:w; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke(); } };
+
+  /* floor shadow */
+  g.save();
+  g.fillStyle = rgba(dark?"#000000":"#5d6870", dark?0.55:0.3);
+  g.beginPath(); g.ellipse(cxp, H*0.957, W*0.30, H*0.018, 0, 0, Math.PI*2); g.filter="blur(6px)"; g.fill();
+  g.restore();
+
+  /* the figure */
+  g.save(); g.strokeStyle = grad; g.fillStyle = grad; g.lineCap="round"; g.lineJoin="round";
+  traceLimbs(); torsoPath(); g.fill(); headPath(); g.fill();
+  g.restore();
+
+  /* musculature, stronger as strength grows */
+  g.save(); g.globalAlpha = 0.05 + s.str*0.27; g.strokeStyle = D;
+  g.lineWidth = Math.max(1, hH*0.034); g.lineCap="round";
+  g.beginPath(); g.moveTo(cxp-chW*0.78, shY+hH*0.44); g.quadraticCurveTo(cxp, chY-hH*0.06, cxp+chW*0.78, shY+hH*0.44); g.stroke();
+  g.beginPath(); g.moveTo(cxp, shY+hH*0.32); g.lineTo(cxp, wsY-hH*0.06); g.stroke();
+  for(let i=0;i<3;i++){ const y = chY+hH*(0.28+i*0.36); if(y > wsY-hH*0.06) break;
+    g.beginPath(); g.moveTo(cxp-wsW*0.60, y); g.lineTo(cxp+wsW*0.60, y); g.stroke(); }
+  g.beginPath(); g.arc(cxp-shW*0.78, shY+hH*0.20, hH*0.27, 0.35, 2.75); g.stroke();
+  g.beginPath(); g.arc(cxp+shW*0.78, shY+hH*0.20, hH*0.27, 0.39, 2.79); g.stroke();
+  g.beginPath(); g.moveTo(cxp-hpW*0.46, hipY+hH*0.30); g.lineTo(cxp-hpW*0.50, kneeY-hH*0.20); g.stroke();
+  g.beginPath(); g.moveTo(cxp+hpW*0.46, hipY+hH*0.30); g.lineTo(cxp+hpW*0.50, kneeY-hH*0.20); g.stroke();
+  g.restore();
+
+  /* cracks and dullness when vitality is low */
+  const ca = (1-s.vit)*0.42;
+  if(ca > 0.02){
+    const r = rnd(7); g.save(); g.globalAlpha = ca;
+    g.strokeStyle = dark ? "#2a3238" : "#6a757d";
+    g.lineWidth = Math.max(0.8, hH*0.022); g.lineCap="round";
+    for(let c=0;c<4;c++){
+      let x = cxp + (r()-0.5)*shW*1.7, y = shY + r()*(ankY-shY)*0.8;
+      g.beginPath(); g.moveTo(x,y);
+      for(let i=0;i<5;i++){ x += (r()-0.5)*hH*0.55; y += hH*0.28; g.lineTo(x,y); }
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  /* the uncarved block */
+  const reveal = Math.pow(s.pct, 0.78);
+  const blockTop = lerp(topY - H*0.045, plinthY + 2, reveal);
+  if(blockTop < plinthY){
+    const bw = W*0.325, r2 = rnd(19);
+    g.save();
+    g.beginPath(); g.moveTo(cxp-bw, plinthY+1); g.lineTo(cxp-bw, blockTop);
+    for(let i=1;i<=16;i++) g.lineTo(cxp-bw + 2*bw*(i/16), blockTop + (r2()-0.5)*hH*0.26);
+    g.lineTo(cxp+bw, plinthY+1); g.closePath(); g.clip();
+    const bgr = g.createLinearGradient(cxp-bw, blockTop, cxp+bw, plinthY);
+    bgr.addColorStop(0,   mix("#c4cbd0","#d9d0c0", s.vit*0.4));
+    bgr.addColorStop(0.55,mix("#8d969e","#b3a894", s.vit*0.4));
+    bgr.addColorStop(1,   mix("#5e6870","#8a7f6e", s.vit*0.4));
+    g.fillStyle = bgr; g.fillRect(cxp-bw-2, blockTop-hH, 2*bw+4, plinthY-blockTop+hH*2);
+    g.globalAlpha = 0.11; g.strokeStyle = dark?"#2e363d":"#59636b";
+    g.lineWidth = Math.max(1, hH*0.03); g.lineCap="round";
+    const r3 = rnd(53);
+    for(let i=0;i<80;i++){
+      const px = cxp-bw + r3()*2*bw, py = blockTop + r3()*(plinthY-blockTop), len = hH*(0.12+r3()*0.26);
+      g.beginPath(); g.moveTo(px,py); g.lineTo(px+len*0.72, py+len*0.52); g.stroke();
+    }
+    /* the figure still waiting inside the stone */
+    g.globalAlpha = 0.17; g.strokeStyle = dark?"#dfe6ea":"#39434b";
+    g.lineWidth = Math.max(1, hH*0.045); g.lineJoin="round";
+    torsoPath(); g.stroke(); headPath(); g.stroke(); traceLimbs(Math.max(1,hH*0.045));
+    g.restore();
+  }
+
+  /* mind: a constellation above a head that has been carved */
+  if(s.mind > 0.015 && blockTop > hdY + hdRy*0.6){
+    const ma = s.mind, pts = Math.round(3 + ma*13), R = hdRx*(2.0 + ma*1.5);
+    g.save();
+    const gl = g.createRadialGradient(cxp, hdY, 0, cxp, hdY, R*1.6);
+    gl.addColorStop(0, rgba("#f0a550", 0.05+ma*0.28)); gl.addColorStop(1, "rgba(240,165,80,0)");
+    g.fillStyle = gl; g.beginPath(); g.arc(cxp, hdY, R*1.6, 0, Math.PI*2); g.fill();
+    g.strokeStyle = rgba("#f0a550", 0.22+ma*0.5); g.fillStyle = rgba("#f0a550", 0.4+ma*0.5);
+    g.lineWidth = Math.max(0.8, hH*0.022);
+    const node = [];
+    for(let i=0;i<pts;i++){
+      const a = -Math.PI*0.5 + (i-(pts-1)/2)*(Math.PI*1.04/Math.max(1,pts-1));
+      const rr = R*(0.82 + ((i*37)%11)/11*0.3);
+      node.push([cxp+Math.cos(a)*rr*1.00, hdY+Math.sin(a)*rr]);
+    }
+    g.beginPath(); node.forEach((p,i)=> i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke();
+    node.forEach(p=>{ g.beginPath(); g.arc(p[0],p[1], hH*0.032, 0, Math.PI*2); g.fill(); });
+    if(ma > 0.3){
+      g.globalAlpha = (ma-0.3)/0.7; g.strokeStyle = rgba("#a3907a",0.85); g.lineWidth = Math.max(0.8,hH*0.028);
+      g.beginPath(); g.moveTo(cxp-hdRx*0.62, hdY-hdRy*0.10); g.lineTo(cxp-hdRx*0.16, hdY-hdRy*0.04); g.stroke();
+      g.beginPath(); g.moveTo(cxp+hdRx*0.62, hdY-hdRy*0.10); g.lineTo(cxp+hdRx*0.16, hdY-hdRy*0.04); g.stroke();
+      g.beginPath(); g.moveTo(cxp-hdRx*0.30, hdY+hdRy*0.52); g.quadraticCurveTo(cxp, hdY+hdRy*0.74, cxp+hdRx*0.30, hdY+hdRy*0.52); g.stroke();
+    }
+    g.restore();
+  }
+
+  /* plinth */
+  g.save();
+  const pw1 = W*0.285, pw2 = W*0.335, pbY = H*0.955;
+  g.beginPath(); g.moveTo(cxp-pw1, plinthY); g.lineTo(cxp+pw1, plinthY); g.lineTo(cxp+pw2, pbY); g.lineTo(cxp-pw2, pbY); g.closePath();
+  const pg = g.createLinearGradient(cxp-pw2, plinthY, cxp+pw2, pbY);
+  pg.addColorStop(0, dark?"#3a444c":"#b3bcc3"); pg.addColorStop(1, dark?"#1b232a":"#7b868f");
+  g.fillStyle = pg; g.fill();
+  g.strokeStyle = rgba(dark?"#000000":"#67727a", 0.35); g.lineWidth = 1; g.stroke();
+  g.restore();
+
+  /* vignette */
+  const vg = g.createRadialGradient(W*0.5,H*0.45,H*0.3, W*0.5,H*0.5,H*0.78);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1, rgba("#000000", dark?0.5:0.18));
+  g.fillStyle = vg; g.fillRect(0,0,W,H);
+}
+
+function tickAnim(){
+  let moving = false;
+  for(const k of ["str","mind","vit","pct"]){
+    const d = tgt[k]-cur[k];
+    if(Math.abs(d) > 0.0015){ cur[k] += d*0.12; moving = true; } else cur[k] = tgt[k];
+  }
+  drawStatue(cur);
+  raf = moving ? requestAnimationFrame(tickAnim) : 0;
+}
+function animateStatue(){
+  if(REDUCED){ cur = Object.assign({}, tgt); drawStatue(cur); return; }
+  if(!raf) raf = requestAnimationFrame(tickAnim);
+}
+
+function updateStatue(){
+  const s = computeStats();
+  tgt = {str:s.str, mind:s.mind, vit:s.vit, pct:s.pct};
+  const P = v => Math.round(v*100)+"%";
+  document.getElementById("vStr").textContent  = P(s.str);
+  document.getElementById("vMind").textContent = P(s.mind);
+  document.getElementById("vVit").textContent  = P(s.vit);
+  document.getElementById("mStr").style.width  = P(s.str);
+  document.getElementById("mMind").style.width = P(s.mind);
+  document.getElementById("mVit").style.width  = P(s.vit);
+
+  document.getElementById("sStr").innerHTML = "Trained <b>"+s.trainR+"</b> of the last 14 days · <b>"+s.trainT+"</b> sessions in all."
+    + (s.started>3 && s.trainR===0 ? " Muscle is the first thing to go." : "");
+  document.getElementById("sMind").innerHTML = "<b>"+s.doneItems+"</b> of "+TOTAL_ITEMS+" plan items done."
+    + (s.rust>0 ? " Idle <b>"+s.idle+"</b> days — the edge is dulling." : "");
+  document.getElementById("sVit").innerHTML = "Ate clean on <b>"+s.cleanR+"</b> of the last 14 days · <b>"+s.cleanT+"</b> in all.";
+
+  let stage = STAGES[0][1];
+  for(const [lim,nm] of STAGES){ if(s.pct < lim){ stage = nm; break; } }
+  document.getElementById("plaqueState").textContent = "Marble · " + stage;
+  animateStatue();
+}
+
+function buildLog(){
+  const {dy, mode} = focusDay();
+  document.getElementById("logDate").textContent = mode==="today" ? "today" : longDate(dy.d);
+  document.getElementById("logRow").innerHTML = bodyChips(dy.d);
+}
+
+let rsz;
+window.addEventListener("resize", ()=>{ clearTimeout(rsz); rsz = setTimeout(()=>drawStatue(cur), 120); });
+const mq = matchMedia("(prefers-color-scheme: dark)");
+(mq.addEventListener ? mq.addEventListener.bind(mq,"change") : mq.addListener.bind(mq))(()=>drawStatue(cur));
+
+/* ============================ EVENTS ============================ */
+document.addEventListener("change", e=>{
+  const el = e.target;
+  if(el.matches && el.matches("input[data-item]")){
+    const key = el.dataset.item, day = key.split("|")[0];
+    const r = rec(day);
+    if(el.checked) r.done[key] = 1; else delete r.done[key];
+    touch(day);
+  }
+});
+document.addEventListener("click", e=>{
+  const st = e.target.closest && e.target.closest("button[data-star]");
+  if(st){
+    const key = st.dataset.star, day = key.split("|")[0], r = rec(day);
+    if(r.star[key]) delete r.star[key]; else r.star[key] = 1;
+    touch(day);
+    return;
+  }
+  const bc = e.target.closest && e.target.closest("button[data-body]");
+  if(bc){
+    const [d,k] = bc.dataset.body.split("|"), r = rec(d);
+    if(r.body[k]) delete r.body[k]; else r.body[k] = 1;
+    touch(d);
+    return;
+  }
+  const chip = e.target.closest && e.target.closest(".chip[data-filter]");
+  if(chip){
+    filter = chip.dataset.filter;
+    document.querySelectorAll(".chip[data-filter]").forEach(c=>c.setAttribute("aria-pressed", String(c===chip)));
+    applyFilter();
+  }
+});
+let noteTimer = {};
+document.addEventListener("input", e=>{
+  const el = e.target;
+  if(el.matches && el.matches("textarea[data-note]")){
+    const day = el.dataset.note;
+    autosize(el);
+    rec(day).note = el.value;
+    document.querySelectorAll('textarea[data-note="'+day+'"]').forEach(o=>{ if(o!==el && o.value!==el.value){ o.value = el.value; autosize(o); } });
+    clearTimeout(noteTimer[day]);
+    noteTimer[day] = setTimeout(()=>{ rec(day).t = Date.now(); saveLocal(); pushDay(day); }, 500);
+  }
+});
+document.getElementById("jumpToday").addEventListener("click", ()=>{
+  const {dy} = focusDay();
+  const el = document.getElementById("d-"+dy.d);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+});
+let armed = false, armTimer;
+document.getElementById("resetBtn").addEventListener("click", function(){
+  if(!armed){
+    armed = true; this.textContent = "Tap again to erase everything";
+    this.style.borderColor = "var(--hard)"; this.style.color = "var(--hard)";
+    armTimer = setTimeout(()=>{ armed=false; this.textContent="Reset progress"; this.style.borderColor=""; this.style.color=""; }, 4000);
+    return;
+  }
+  clearTimeout(armTimer); armed = false;
+  this.textContent = "Reset progress"; this.style.borderColor=""; this.style.color="";
+  const now = Date.now();
+  for(const dy of ALL_DAYS){ state[dy.d] = {done:{}, star:{}, body:{}, note:"", t:now}; pushDay(dy.d); }
+  saveLocal(); render();
+});
+
+/* ============================ BOOT ============================ */
+function start(hot){
+  loadLocal();
+  if(hot && hot.state) for(const k in hot.state) mergeRecord(k, hot.state[k]);
+  buildPhases();
+  buildFocus();
+  buildLog();
+  render();
+  document.querySelectorAll("textarea[data-note]").forEach(autosize);
+  connect();
+}
+
+function setSync(on, txt){
+  const s = document.getElementById("sync");
+  s.classList.toggle("on", !!on);
+  document.getElementById("syncTxt").textContent = txt;
+}
+
+async function connect(){
+  const use = window.claude && window.claude.use;
+  if(!use) return;
+  const guard = setTimeout(()=>{}, 0); clearTimeout(guard);
+  let timer = setTimeout(()=>setSync(false, "Saved on this device"), 10000);
+  try{
+    const [u, d] = await Promise.all([window.claude.use("user"), window.claude.use("db")]);
+    if(!u || !d){ clearTimeout(timer); setSync(false, "Saved on this device"); return; }
+    const id = await u.id();
+    if(!id){ clearTimeout(timer); setSync(false, "Saved on this device"); return; }
+    uid = id; dbRef = d;
+    let first = true;
+    d.collection("data/users/"+uid).onSnapshot(snap=>{
+      clearTimeout(timer);
+      let changed = false;
+      const seen = {};
+      snap.docs.forEach(s=>{ seen[s.id] = true; if(mergeRecord(s.id, s.data())) changed = true; });
+      if(first){
+        first = false;
+        for(const dy of ALL_DAYS){
+          const r = state[dy.d];
+          if(r && r.t && !seen[dy.d]) pushDay(dy.d);
+        }
+      }
+      if(changed){ saveLocal(); render(); }
+      setSync(true, "Synced to your account");
+    }, ()=>{ clearTimeout(timer); setSync(false, "Saved on this device"); });
+  }catch(e){
+    clearTimeout(timer); setSync(false, "Saved on this device");
+  }
+}
+
+if(window.claude && window.claude.hot && window.claude.hot.ready){
+  window.claude.hot.snapshot(()=>({state}));
+  window.claude.hot.ready(d=>start(d||{}));
+}else{
+  start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
