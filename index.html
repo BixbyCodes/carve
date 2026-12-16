@@ -258,17 +258,19 @@ input[type=checkbox].cb:checked::after{content:"";position:absolute;left:5.6px;t
 /* ---------- which view shows what ---------- */
 html[data-tab="race"] #protocol,
 html[data-tab="race"] .filters,
+html[data-tab="race"] .vault,
+html[data-tab="race"] .lede,
 html[data-tab="race"] #phases{display:none}
 html[data-tab="learning"] #protocol,
 html[data-tab="learning"] .studio,
 html[data-tab="learning"] .today-head,
-html[data-tab="learning"] .focuscard,
-html[data-tab="learning"] .vault{display:none}
+html[data-tab="learning"] .focuscard{display:none}
 html[data-tab="learning"] .track.body{display:none}
 html[data-tab="body"] .studio,
 html[data-tab="body"] .today-head,
 html[data-tab="body"] .focuscard,
 html[data-tab="body"] .vault,
+html[data-tab="body"] .lede,
 html[data-tab="body"] .filters,
 html[data-tab="body"] .phase-meter,
 html[data-tab="body"] .phase-txt .goal{display:none}
@@ -306,6 +308,16 @@ html[data-tab="body"] .track.body{margin-top:0}
 .note.hard{border-left-color:var(--red)}
 .note.hard b{color:var(--red)}
 
+
+/* the day's three jobs, spelled out */
+.focuscard .track{margin-top:16px;border-left-width:4px;padding-left:14px}
+.focuscard .tlabel{font-size:11.5px;letter-spacing:.22em}
+.focuscard .track:first-of-type{margin-top:4px}
+.focuscard .plist{margin-top:11px}
+.focuscard .prow .pname{font-size:15.5px}
+.focuscard .topic{font-size:17.5px}
+.today-head h2{color:var(--papaya)}
+
 /* ---------- footer ---------- */
 .foot{margin-top:60px;border-top:1px solid var(--line-2);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .foot p{font-size:12.5px;color:var(--text-3);max-width:62ch}
@@ -330,7 +342,7 @@ html[data-tab="body"] .track.body{margin-top:0}
 
   <header class="mast">
     <div class="eyebrow">Driver <b>Utsav Tripathi</b> &nbsp;·&nbsp; Season 2027 &nbsp;·&nbsp; 18 Dec → 01 Feb &nbsp;·&nbsp; 46 laps</div>
-    <h1>Thirty days in<br>the garage.<br><em>Forty-six laps<br>to the flag.</em></h1>
+    <h1><em>Forty-six laps<br>to the flag.</em></h1>
     <p class="lede">One week to get the syntax back under your fingers, a month of pattern-by-pattern DSA revision, and a final week of mocks. Every evening, a MERN or project topic from your own resume — because <b>Second Brain</b>, <b>Listhub</b> and the <b>Career Ascent</b> payment flow are what the interview will actually be about. On <b>1 February</b> you start applying.</p>
     <div class="tiles">
       <div class="tile hi"><div class="n" id="tCountdown">—</div><div class="k">Laps to flag</div></div>
@@ -994,7 +1006,7 @@ function bodyChips(d){
 function bodyRowHTML(d){ return '<div class="bodyrow">'+bodyChips(d)+'</div>'; }
 function bodyTrackHTML(dy){
   const m = MOVE[dy.idx-1] || MV.W;
-  return '<section class="track body"><div class="tlabel">Body \u00B7 '+esc(m[0])+'</div>'
+  return '<section class="track body"><div class="tlabel">Physical \u00B7 '+esc(m[0])+'</div>'
     + '<p class="pat">'+esc(m[1])+'</p>'
     + '<div class="bodyrow">'+bodyChips(dy.d)+'</div></section>';
 }
@@ -1015,7 +1027,7 @@ function dayHTML(dy, opts){
   h += '<div class="dhead"><h4>'+esc(dy.t)+'</h4><span class="dcount" data-count="'+dy.d+'">0/'+dy.keys.length+'</span></div>';
 
   /* DSA */
-  h += '<section class="track dsa"><div class="tlabel">DSA · '+esc(dy.dsa.mins)+'</div>';
+  h += '<section class="track dsa"><div class="tlabel">Questions · '+esc(dy.dsa.mins)+'</div>';
   if(dy.dsa.pat) h += '<p class="pat">'+dy.dsa.pat+'</p>';
   const ps = dy.dsa.ps||[];
   if(ps.length){
@@ -1042,7 +1054,7 @@ function dayHTML(dy, opts){
   h += '</section>';
 
   /* MERN */
-  h += '<section class="track mern"><div class="tlabel">MERN &amp; projects · '+esc(dy.mern.mins)+'</div>'
+  h += '<section class="track mern"><div class="tlabel">MERN · '+esc(dy.mern.mins)+'</div>'
     +  '<h5 class="topic">'+esc(dy.mern.topic)+'</h5>';
   if(dy.mern.revise){
     const id = "cb"+(++cbSeq);
@@ -1287,7 +1299,7 @@ const HALF = [
   [1.08,3.16,0.72],[1.05,3.48,0.64],[1.02,3.78,0.54],
   [1.04,4.00,0.44],[1.00,4.28,0.38],[0.90,4.28,0.36],[0.88,4.02,0.42],
   [0.91,3.74,0.52],[0.93,3.42,0.62],[0.93,3.00,0.74],[0.90,2.62,0.86],[0.85,2.24,0.90],[0.80,2.02,0.86],
-  [0.74,2.30,0.90],[0.68,2.66,0.70],[0.62,3.00,0.14],[0.66,3.28,0.22],[0.76,3.52,0.32],[0.80,3.78,0.34],
+  [0.76,2.30,0.70],[0.72,2.66,-0.30],[0.66,3.00,-0.62],[0.70,3.28,-0.52],[0.78,3.52,-0.30],[0.82,3.78,-0.12],
   [0.80,4.16,0.78],[0.72,4.66,0.80],[0.60,5.10,0.64],[0.50,5.45,0.26],
   [0.54,5.74,0.72],[0.50,6.08,0.58],[0.38,6.58,0.24],[0.28,7.02,0.10],[0.30,7.28,0.08],
   [0.48,7.44,0.05],[0.46,7.56,0.05],[0.10,7.56,0.05],
@@ -1426,18 +1438,12 @@ function drawStatue(s){
     g.restore();
   }
 
-  /* you start in the dark; the lights come on as the build comes on */
-  const reveal = Math.pow(s.pct, 0.60);
-  g.save(); figurePath(); g.clip();
-  g.fillStyle = rgba("#020407", (1-reveal)*0.84);
-  g.fillRect(cxp-6*U, topY-U, 12*U, plinthY-topY+2*U);
-  g.restore();
-  g.save(); g.globalAlpha = 0.22 + reveal*0.5; g.strokeStyle = rgba("#8fe8ff",0.6);
+  /* a cool edge so the body reads as solid under the lights */
+  g.save(); g.globalAlpha = 0.55; g.strokeStyle = rgba("#8fe8ff",0.6);
   g.lineWidth = Math.max(1, U*0.03); figurePath(); g.stroke(); g.restore();
-  const blockTop = plinthY + 10;
 
   /* overhead light rigs */
-  g.save(); g.globalAlpha = 0.16 + reveal*0.6;
+  g.save(); g.globalAlpha = 0.62;
   for(let q=0;q<3;q++){
     const lx = W*(0.2+q*0.3), ly = H*0.05;
     const lgr = g.createLinearGradient(lx, ly, lx, ly+H*0.55);
@@ -1445,13 +1451,13 @@ function drawStatue(s){
     g.fillStyle = lgr;
     g.beginPath(); g.moveTo(lx-W*0.035, ly); g.lineTo(lx+W*0.035, ly);
     g.lineTo(lx+W*0.17, ly+H*0.55); g.lineTo(lx-W*0.17, ly+H*0.55); g.closePath(); g.fill();
-    g.fillStyle = rgba("#ffe9c4", 0.45+reveal*0.5);
+    g.fillStyle = rgba("#ffe9c4", 0.8);
     g.fillRect(lx-W*0.045, ly-H*0.014, W*0.09, H*0.013);
   }
   g.restore();
 
   /* mind: a constellation over a head that has been carved out */
-  if(s.mind > 0.015 && blockTop > hdY + hdRy*0.6){
+  if(s.mind > 0.015){
     const ma = s.mind, n = Math.round(3 + ma*13), R = headRx*(2.0 + ma*1.5);
     g.save();
     const gl = g.createRadialGradient(cxp, hdY, 0, cxp, hdY, R*1.6);
@@ -1489,7 +1495,7 @@ function drawStatue(s){
   pg.addColorStop(0,"#2b343d"); pg.addColorStop(1,"#0b0f14");
   g.fillStyle = pg; g.fill();
   g.strokeStyle = rgba("#000000",0.5); g.lineWidth = 1; g.stroke();
-  g.fillStyle = rgba("#ff7a1a", 0.35+reveal*0.5); g.fillRect(cxp-pw1, plinthY-2, pw1*2, 2);
+  g.fillStyle = rgba("#ff7a1a", 0.75); g.fillRect(cxp-pw1, plinthY-2, pw1*2, 2);
   g.restore();
 
   /* vignette */
