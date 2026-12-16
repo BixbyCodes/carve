@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A 46-day training tracker laid out like a race: 46 laps from 18 December to a chequered flag on 1 February, split into three stints. Each lap carries named LeetCode problems, a project-revision task, and one prescribed physical activity that builds from walking to running. A human figure drawn on canvas stands in a lit garage bay and comes out of the dark as moving, studying, eating and sleeping are logged. Pit-wall telemetry styling: carbon, timing-screen colours, monospace numbers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@0,400;0,500;0,600;0,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Saira+Condensed:wght@600;700;800&family=Saira:wght@0,400;0,500;0,600;0,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* One world: a pit wall at night. Carbon, timing-screen colours, numbers that matter.
    Layout: timing strip on top, driver + telemetry rack, then 46 laps as timing rows. */
@@ -17,7 +17,7 @@
   --line:#222c35; --line-2:#36444f;
   --text:#eef4f8; --text-2:#a3b4c1; --text-3:#6e808e;
   --papaya:#ff7a1a; --red:#ff2f3c; --yellow:#ffd426; --green:#1fe06d;
-  --violet:#a855ff; --cyan:#00d5ff;
+  --violet:#a855ff; --cyan:#00d5ff; --saffron:#ffa033;
   --s1:var(--red); --s2:var(--yellow); --s3:var(--green); --ph:var(--red);
   --dsa:var(--papaya); --mern:var(--cyan); --good:var(--green); --hard:var(--red); --str:var(--red);
   --display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
@@ -318,6 +318,16 @@ html[data-tab="body"] .track.body{margin-top:0}
 .focuscard .topic{font-size:17.5px}
 .today-head h2{color:var(--papaya)}
 
+
+/* ---------- a line for the lap ---------- */
+.blessing{margin-top:20px;border:1px solid var(--line);border-left:3px solid var(--saffron);border-radius:3px;background:var(--surface);padding:14px 17px}
+.blessing .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron)}
+.blessing .sans{font-family:"Noto Sans Devanagari",serif;font-weight:600;font-size:21px;line-height:1.55;color:var(--text);margin-top:8px}
+.blessing .tr{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--text-3);margin-top:4px}
+.blessing .txt{margin-top:10px;font-size:14.5px;line-height:1.62;color:var(--text-2);max-width:74ch}
+html[data-tab="learning"] .blessing,
+html[data-tab="body"] .blessing{display:none}
+
 /* ---------- footer ---------- */
 .foot{margin-top:60px;border-top:1px solid var(--line-2);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .foot p{font-size:12.5px;color:var(--text-3);max-width:62ch}
@@ -397,6 +407,8 @@ html[data-tab="body"] .track.body{margin-top:0}
     <span class="when" id="focusWhen"></span>
   </div>
   <div class="focuscard" id="focusCard"></div>
+
+  <section class="blessing" id="blessing"></section>
 
   <section class="vault">
     <h3>Re-run list <span class="cnt" id="vaultCount">0</span></h3>
@@ -914,6 +926,35 @@ const MOVE = [].concat(
   [MV.W ,MV.C2,MV.WL,MV.J6]                      /* laps 43-46 */
 );
 
+
+/* One line a lap. Shiva and Durga, as the stories actually tell it. */
+const BLESSING = [
+  ["ॐ नमः शिवाय","Om Namah Shivaya","Five syllables. That is the entire practice — no ritual, no preparation, nothing to qualify for. Say it on the morning walk."],
+  [null,null,"Shiva is called Bholenath, the innocent one. Of all the gods he is the easiest to reach. A lota of water offered sincerely is enough. He was never the one asking for more."],
+  [null,null,"His other name is Ashutosh — quickly pleased. You do not have to earn your way back over months. You turn, and he is already there."],
+  [null,null,"Shiva's ganas are outcasts and misfits, the ones no other god would take. If there were a bar for who is worthy, that crowd would not clear it. There is no bar."],
+  [null,null,"At the churning of the ocean the poison came up first, and nobody would touch it. Shiva drank it and held it in his throat. He does not flinch at the ugly parts of you."],
+  ["ॐ त्र्यम्बकं यजामहे","Om Tryambakam Yajamahe","The Mahamrityunjaya. Say it when the fear comes at night. It is a prayer to be released from what binds you, not punished for it."],
+  [null,null,"Shiva is the great ascetic. Tapasya — discipline held over long time — is literally his domain. Every lap you finish is spoken in his language."],
+  [null,null,"He is the destroyer, and what he destroys is what needs to go: the old pattern, the old self, the 3am loop. You asked to be fixed. That is his department."],
+  [null,null,"Neelkanth held the poison in his throat. He did not let it kill him and he did not spit it at anyone else. Hold the hard thing without becoming it."],
+  [null,null,"Monday is his day. Water on the lingam, nothing more. The simplicity is the point — it was never meant to be expensive or difficult."],
+  [null,null,"Ganga fell from the sky with enough force to break the earth. Shiva caught her in his hair and let her out slowly. Overwhelming things become survivable when you slow them down. Forty-six laps, not one leap."],
+  [null,null,"The third eye opens to burn away illusion. Tonight's illusion is that you have ruined something. You have not."],
+  ["या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता","Ya Devi Sarvabhuteshu Shakti-rupena Samsthita","The Goddess who dwells in all beings as strength. The strength is not somewhere else waiting to be granted. It is already in you, and it is hers."],
+  [null,null,"Durga was made because no single god could win. Each gave up his own power and she rose out of all of it at once. Strength is assembled, not inherited."],
+  [null,null,"She rides a lion. She is not afraid of the thing that ought to frighten her, and neither are you on the days you choose not to be."],
+  [null,null,"Navratri is nine nights. Not one victory — nine. Mahishasura did not fall in an evening. Yours will take forty-six laps."],
+  ["ॐ दुं दुर्गायै नमः","Om Dum Durgayai Namaha","Say it before the run. You are asking for strength from the one who is strength."],
+  [null,null,"She is Maa. A mother does not withdraw her love on the evidence of your worst night. That is the whole meaning of the word."],
+  [null,null,"Her ten arms each hold a weapon given by a different god. You were never expected to fight with only what you personally own."],
+  [null,null,"Durgatinashini — she who removes difficulties. Not she who prevents them. The difficulties come. She is how you get through them."],
+  [null,null,"Nandi sits facing Shiva, waiting, for as long as it takes. Patience is itself a form of devotion. Progress that is not visible today is still progress."],
+  [null,null,"Ardhanarishvara is half Shiva, half Shakti in one body — stillness and force together. You need both. The discipline to sit and solve, the drive to get up and move."],
+  [null,null,"Shiva dances the tandava on the demon of ignorance. He does not stand on it grimly. He dances. Do this with some joy in it, not only grit."],
+  [null,null,"Both of them are already on your side. Nothing in tonight changed that, and nothing in the next forty-six days will either. Just begin."]
+];
+
 /* ============================ STATE ============================ */
 const DAY_INDEX = {};
 const ALL_DAYS = [];
@@ -1105,6 +1146,12 @@ function buildFocus(){
     '<div class="fstrip"><b>Lap '+String(dy.idx).padStart(2,"0")+' — '+esc(dy.t)+'</b>'
     + '<span>Stint '+dy.phase+' · '+(n>0? n+' laps to flag' : 'flag today')+'</span></div>'
     + dayHTML(dy, {focus:true});
+
+  const bl = BLESSING[(dy.idx-1) % BLESSING.length], host = document.getElementById("blessing");
+  let bh = '<div class="lab">For lap '+String(dy.idx).padStart(2,"0")+'</div>';
+  if(bl[0]) bh += '<div class="sans">'+esc(bl[0])+'</div><div class="tr">'+esc(bl[1])+'</div>';
+  bh += '<p class="txt">'+esc(bl[2])+'</p>';
+  host.innerHTML = bh;
 }
 
 /* ---- sync UI from state ----
