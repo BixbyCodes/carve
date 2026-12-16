@@ -246,6 +246,66 @@ input[type=checkbox].cb:checked::after{content:"";position:absolute;left:5.6px;t
   .bar-in{padding:8px 13px}
   .dhead h4{font-size:17px}
 }
+
+/* ---------- hero tabs ---------- */
+.tabs{display:flex;gap:2px;margin-top:26px;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 18px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);cursor:pointer;white-space:nowrap;transition:.14s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--papaya);border-bottom-color:var(--papaya)}
+.tab .tn{font-family:var(--mono);font-size:10px;opacity:.6;margin-left:7px}
+
+/* ---------- which view shows what ---------- */
+html[data-tab="race"] #protocol,
+html[data-tab="race"] .filters,
+html[data-tab="race"] #phases{display:none}
+html[data-tab="learning"] #protocol,
+html[data-tab="learning"] .studio,
+html[data-tab="learning"] .today-head,
+html[data-tab="learning"] .focuscard,
+html[data-tab="learning"] .vault{display:none}
+html[data-tab="learning"] .track.body{display:none}
+html[data-tab="body"] .studio,
+html[data-tab="body"] .today-head,
+html[data-tab="body"] .focuscard,
+html[data-tab="body"] .vault,
+html[data-tab="body"] .filters,
+html[data-tab="body"] .phase-meter,
+html[data-tab="body"] .phase-txt .goal{display:none}
+html[data-tab="body"] .track.dsa,
+html[data-tab="body"] .track.mern,
+html[data-tab="body"] .dhead,
+html[data-tab="body"] .tagpill{display:none}
+html[data-tab="body"] .track.body{margin-top:0}
+
+/* ---------- long lists stay cheap ---------- */
+.day{content-visibility:auto;contain-intrinsic-size:auto 230px}
+.focuscard .day{content-visibility:visible;contain-intrinsic-size:none}
+
+/* ---------- the body plan ---------- */
+#protocol{margin-top:36px}
+.proto-head h2{font-size:clamp(26px,5vw,38px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.proto-head p{margin-top:10px;font-size:15px;color:var(--text-2);max-width:68ch}
+.proto-head p b{color:var(--red);font-weight:600}
+.proto-sub{margin:36px 0 12px;font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--papaya);border-bottom:1px solid var(--line-2);padding-bottom:8px}
+.proto-grid{margin-top:18px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.pcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--pc,var(--red));border-radius:3px;padding:13px 14px}
+.pcard .lap{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--text-3)}
+.pcard h3{margin-top:4px;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--pc,var(--red))}
+.pcard p{margin-top:7px;font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.pcard .dates{margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.ptable{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ptable th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line-2)}
+.ptable td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top}
+.ptable td:first-child{color:var(--text);font-weight:600}
+.ptable td b{color:var(--green);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ptable tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto}
+.note{margin-top:16px;border:1px solid var(--line-2);border-left:3px solid var(--yellow);border-radius:3px;background:var(--surface);padding:13px 15px;font-size:14px;line-height:1.55;color:var(--text-2);max-width:78ch}
+.note b{color:var(--yellow);font-weight:600}
+.note.hard{border-left-color:var(--red)}
+.note.hard b{color:var(--red)}
+
 /* ---------- footer ---------- */
 .foot{margin-top:60px;border-top:1px solid var(--line-2);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .foot p{font-size:12.5px;color:var(--text-3);max-width:62ch}
@@ -278,6 +338,12 @@ input[type=checkbox].cb:checked::after{content:"";position:absolute;left:5.6px;t
       <div class="tile"><div class="n" id="tDays">0<small> / 46</small></div><div class="k">Laps complete</div></div>
       <div class="tile"><div class="n" id="tStreak">0</div><div class="k">Streak</div></div>
     </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" data-tab="race" aria-selected="true">Race</button>
+      <button class="tab" role="tab" data-tab="learning" aria-selected="false">Learning<span class="tn" id="tnLearn"></span></button>
+      <button class="tab" role="tab" data-tab="body" aria-selected="false">Body<span class="tn" id="tnBody"></span></button>
+    </nav>
   </header>
 
   <section class="studio">
@@ -333,6 +399,63 @@ input[type=checkbox].cb:checked::after{content:"";position:absolute;left:5.6px;t
     <button class="chip" data-filter="starred" aria-pressed="false">Laps with flags</button>
     <button class="chip" data-filter="mock" aria-pressed="false">Qualifying</button>
   </div>
+
+
+  <section id="protocol">
+    <div class="proto-head">
+      <h2>The body plan</h2>
+      <p>Six weeks, one activity a day, no gym needed. <b>The 30-minute walk is the floor</b> — on the worst day, the day you slept badly and have an exam, you still do the walk. Everything else is a bonus on top of that.</p>
+    </div>
+
+    <h3 class="proto-sub">How the six weeks build</h3>
+    <div class="proto-grid">
+      <article class="pcard" style="--pc:var(--red)"><div class="lap">Laps 01–07</div><h3>Walk only</h3><p>30 minutes brisk, every single day. No running, no gym. The only goal this week is seven out of seven — you are building the habit, not fitness.</p><div class="dates">18 – 24 Dec</div></article>
+      <article class="pcard" style="--pc:var(--papaya)"><div class="lap">Laps 08–14</div><h3>Add strength</h3><p>Walk daily, plus a bodyweight circuit every other day — squats, push-ups, plank, glute bridges. Muscle is what keeps the weight off once it comes off.</p><div class="dates">25 – 31 Dec</div></article>
+      <article class="pcard" style="--pc:var(--yellow)"><div class="lap">Laps 15–21</div><h3>First jogging</h3><p>Eight rounds of jog one minute, walk two. Three times a week. Jog slower than feels right — if you can't talk, you're going too fast.</p><div class="dates">1 – 7 Jan</div></article>
+      <article class="pcard" style="--pc:var(--yellow)"><div class="lap">Laps 22–28</div><h3>Longer intervals</h3><p>Jog two minutes, walk two. The jogging now outlasts the walking. Never two running days back to back.</p><div class="dates">8 – 14 Jan</div></article>
+      <article class="pcard" style="--pc:var(--green)"><div class="lap">Laps 29–35</div><h3>Three on, ninety off</h3><p>Jog three minutes, walk ninety seconds, seven rounds. By the end of this block the running feels normal rather than brutal.</p><div class="dates">15 – 21 Jan</div></article>
+      <article class="pcard" style="--pc:var(--green)"><div class="lap">Laps 36–46</div><h3>Continuous</h3><p>Fifteen minutes without stopping, then twenty, then twenty-five on flag day. Six weeks earlier you could not run for sixty seconds.</p><div class="dates">22 Jan – 1 Feb</div></article>
+    </div>
+
+    <h3 class="proto-sub">The four non-negotiables</h3>
+    <div class="proto-grid">
+      <article class="pcard" style="--pc:var(--red)"><h3>Move</h3><p>30 minutes, every day, whatever else happens. Outside beats a treadmill because of the daylight.</p></article>
+      <article class="pcard" style="--pc:var(--violet)"><h3>Sleep 7h</h3><p>Same wake time every day, weekends included. This is the single biggest lever on how you feel, bigger than any workout.</p></article>
+      <article class="pcard" style="--pc:var(--green)"><h3>Protein first</h3><p>Protein and a vegetable at every meal. Around 120g of protein a day. This is what stops you losing muscle alongside fat.</p></article>
+      <article class="pcard" style="--pc:var(--cyan)"><h3>Morning light</h3><p>Ten minutes outside within an hour of waking. Free, takes no effort, and it resets the sleep cycle that is flattening your energy.</p></article>
+    </div>
+
+    <h3 class="proto-sub">Hitting 120g of protein without thinking about it</h3>
+    <div class="tscroll"><table class="ptable">
+      <thead><tr><th>Food</th><th>Portion</th><th>Protein</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Eggs</td><td>3 whole</td><td><b>18 g</b></td><td>Cheapest breakfast protein there is. Eat the yolks.</td></tr>
+        <tr><td>Paneer</td><td>100 g</td><td><b>18 g</b></td><td>Grill or tawa-fry it, don't deep fry.</td></tr>
+        <tr><td>Dahi / curd</td><td>1 bowl</td><td><b>10 g</b></td><td>Plain, not the sweetened cups.</td></tr>
+        <tr><td>Dal</td><td>1 katori</td><td><b>9 g</b></td><td>Already in your meals — just take more of it and less rice.</td></tr>
+        <tr><td>Soya chunks</td><td>50 g dry</td><td><b>26 g</b></td><td>Absurdly cheap. Highest protein per rupee in any Indian kitchen.</td></tr>
+        <tr><td>Chicken</td><td>100 g</td><td><b>27 g</b></td><td>If you eat it, this is the easiest big hit.</td></tr>
+        <tr><td>Whey</td><td>1 scoop</td><td><b>24 g</b></td><td>Optional. Convenience, not magic — food first.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="note"><b>The three cuts that do most of the work.</b> Nothing you drink should have calories — no cold drinks, no packaged juice, no sugary chai by the litre. No fried snacks as a default evening habit. No late-night food ordering while you study. You do not need a diet plan; you need those three gone. Keep eating dal, sabzi, roti, curd and fruit.</div>
+
+    <h3 class="proto-sub">What actually changes, and when</h3>
+    <div class="tscroll"><table class="ptable">
+      <thead><tr><th>By</th><th>What you'll notice</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td>Week 2</td><td>Energy and sleep improve. Less afternoon crash. The mirror looks the same.</td><td>Barely moves — this is normal</td></tr>
+        <tr><td>Week 4</td><td>Clothes fit differently at the waist. Stairs stop being annoying.</td><td><b>2 – 3 kg</b></td></tr>
+        <tr><td>Week 6 · flag day</td><td>Face and waist visibly less puffy. You can run 25 minutes without stopping.</td><td><b>4 – 6 kg</b></td></tr>
+        <tr><td>Month 3 – 6</td><td>This is when the stomach genuinely changes shape. Not before.</td><td><b>10 – 15 kg</b> if you keep going</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="note"><b>Six weeks will not transform you, and you should know that going in.</b> Half a kilo to a kilo a week is the safe, keepable rate; faster than that and you lose muscle and your studying suffers. What six weeks buys you is the habit, the energy, and about five kilos. The visible change in your midsection lands somewhere in month three to six. Anyone promising you faster is selling something.</div>
+
+    <div class="note hard"><b>Two things worth getting checked, not worried about.</b> First: if the tiredness is still there after three or four weeks of real sleep and daily movement, ask a doctor for a CBC, vitamin D, B12 and thyroid (TSH) panel. Deficiencies in all four are very common in India, they produce exactly this flattened no-energy feeling, and no amount of discipline fixes a deficiency. Second: if the tissue behind either nipple feels firm, rubbery or tender rather than soft like the fat around it, that is worth mentioning to a doctor too — it is a different, common and treatable thing that diet alone does not shift. Both are quick questions at a clinic. I'm not a doctor and can't tell you what's going on from here.</div>
+  </section>
 
   <main id="phases"></main>
 
@@ -972,26 +1095,56 @@ function buildFocus(){
     + dayHTML(dy, {focus:true});
 }
 
-/* ---- sync UI from state ---- */
+/* ---- sync UI from state ----
+   Every node that render() touches is looked up once and kept, so a tick patches
+   a handful of elements instead of re-querying ~700 of them. */
+let NODES = null;
+function cacheNodes(){
+  const g = (sel, attr) => {
+    const m = Object.create(null);
+    document.querySelectorAll(sel).forEach(el=>{ const k = el.dataset[attr]; (m[k] || (m[k]=[])).push(el); });
+    return m;
+  };
+  NODES = {
+    items:  g("input[data-item]","item"),
+    stars:  g("button[data-star]","star"),
+    bodies: g("button[data-body]","body"),
+    notes:  g("textarea[data-note]","note"),
+    counts: g("[data-count]","count"),
+    days:   g(".day[data-day]","day")
+  };
+}
+const each = (m,k,fn) => { const a = m[k]; if(a) for(let i=0;i<a.length;i++) fn(a[i]); };
+
+let renderQueued = false;
 function render(){
-  document.querySelectorAll("input[data-item]").forEach(el=>{
-    const v = isDone(el.dataset.item);
-    if(el.checked !== v) el.checked = v;
-  });
-  document.querySelectorAll("button[data-body]").forEach(el=>{
-    const [d,k] = el.dataset.body.split("|");
+  if(renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(()=>{ renderQueued = false; doRender(); });
+}
+
+function doRender(){
+  if(!NODES) return;
+  for(const key in NODES.items){
+    const v = isDone(key);
+    each(NODES.items, key, el=>{ if(el.checked !== v) el.checked = v; });
+  }
+  for(const key in NODES.stars){
+    const v = isStar(key) ? "true" : "false";
+    each(NODES.stars, key, el=>{ if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v); });
+  }
+  for(const key in NODES.bodies){
+    const [d,k] = key.split("|");
     const v = bodyOf(d)[k] ? "true" : "false";
-    if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v);
-  });
-  document.querySelectorAll("button[data-star]").forEach(el=>{
-    const v = isStar(el.dataset.star) ? "true" : "false";
-    if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v);
-  });
-  document.querySelectorAll("textarea[data-note]").forEach(el=>{
-    if(document.activeElement === el) return;
-    const v = (state[el.dataset.note]||{}).note || "";
-    if(el.value !== v){ el.value = v; autosize(el); }
-  });
+    each(NODES.bodies, key, el=>{ if(el.getAttribute("aria-pressed") !== v) el.setAttribute("aria-pressed", v); });
+  }
+  for(const key in NODES.notes){
+    const v = (state[key]||{}).note || "";
+    each(NODES.notes, key, el=>{
+      if(document.activeElement === el || el.value === v) return;
+      el.value = v; autosize(el);
+    });
+  }
 
   let doneItems = 0, doneProblems = 0, fullDays = 0;
   const t = todayISO();
@@ -1006,11 +1159,12 @@ function render(){
     (dy.dsa.ps||[]).forEach((p,i)=>{ if(isDone(dy.d+"|p"+i)) doneProblems++; });
     const complete = dd === dy.keys.length;
     if(complete) fullDays++;
-    document.querySelectorAll('[data-count="'+dy.d+'"]').forEach(el=>{
-      el.textContent = dd+"/"+dy.keys.length;
+    each(NODES.counts, dy.d, el=>{
+      const txt = dd+"/"+dy.keys.length;
+      if(el.textContent !== txt) el.textContent = txt;
       el.classList.toggle("full", complete);
     });
-    document.querySelectorAll('.day[data-day="'+dy.d+'"]').forEach(el=>{
+    each(NODES.days, dy.d, el=>{
       el.classList.toggle("is-done", complete);
       el.classList.toggle("is-today", dy.d === t);
     });
@@ -1067,7 +1221,6 @@ function renderVault(){
 }
 
 function applyFilter(){
-  const t = todayISO();
   document.querySelectorAll("#phases .day").forEach(el=>{
     const d = el.dataset.day, dy = DAY_INDEX[d];
     let show = true;
@@ -1393,6 +1546,25 @@ window.addEventListener("resize", ()=>{ clearTimeout(rsz); rsz = setTimeout(()=>
 const mq = matchMedia("(prefers-color-scheme: dark)");
 (mq.addEventListener ? mq.addEventListener.bind(mq,"change") : mq.addListener.bind(mq))(()=>drawStatue(cur));
 
+
+/* ============================ TABS ============================ */
+const TABS = ["race","learning","body"];
+function setTab(name, push){
+  if(TABS.indexOf(name) < 0) name = "race";
+  document.documentElement.setAttribute("data-tab", name);
+  document.querySelectorAll(".tab[data-tab]").forEach(b=>
+    b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  if(push && location.hash.slice(1) !== name){
+    try{ location.hash = name; }catch(e){}
+  }
+  if(name !== "race") drawStatue(cur);   /* keep the canvas correct when it comes back */
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest(".tab[data-tab]");
+  if(b) setTab(b.dataset.tab, true);
+});
+addEventListener("hashchange", ()=> setTab(location.hash.slice(1) || "race", false));
+
 /* ============================ EVENTS ============================ */
 document.addEventListener("change", e=>{
   const el = e.target;
@@ -1439,6 +1611,10 @@ document.addEventListener("input", e=>{
 });
 document.getElementById("jumpToday").addEventListener("click", ()=>{
   const {dy} = focusDay();
+  if(document.documentElement.getAttribute("data-tab") === "race"){
+    const fc = document.getElementById("focusCard");
+    if(fc) return fc.scrollIntoView({behavior:"smooth", block:"start"});
+  }
   const el = document.getElementById("d-"+dy.d);
   if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
 });
@@ -1464,7 +1640,11 @@ function start(hot){
   buildPhases();
   buildFocus();
   buildLog();
-  render();
+  cacheNodes();
+  setTab(location.hash.slice(1) || "race", false);
+  document.getElementById("tnLearn").textContent = TOTAL_PROBLEMS;
+  document.getElementById("tnBody").textContent = ALL_DAYS.length;
+  doRender();
   document.querySelectorAll("textarea[data-note]").forEach(autosize);
   connect();
 }
