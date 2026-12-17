@@ -42,8 +42,10 @@ function mergeInto(days, incoming){
     days[id] = {
       done: clean(inc.done),
       star: clean(inc.star),
+      hint: clean(inc.hint),
       body: clean(inc.body),
       note: typeof inc.note === "string" ? inc.note.slice(0, MAX_NOTE) : "",
+      phone: /^\d{1,2}:\d{2}$/.test(String(inc.phone || "")) ? String(inc.phone) : "",
       t
     };
     changed++;
