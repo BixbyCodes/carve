@@ -1213,6 +1213,7 @@ function dayState(dy){
 
 function mergeRecord(dayId, incoming){
   if(!incoming || typeof incoming!=="object") return false;
+  if(!DAY_INDEX[dayId]) return false;        /* not a lap: nothing could show it */
   const cur = state[dayId];
   const it = Number(incoming.t)||0;
   if(cur && (Number(cur.t)||0) >= it) return false;
@@ -2200,35 +2201,21 @@ function rollover(){
 setInterval(rollover, 60000);
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") rollover(); });
 
-/* The plan was pulled back a day so that lap 01 is 17 December, the day he
-   actually started. Item keys carry their date, so saved work has to move with
-   it. Runs once per device, and strictly before the first sync, or a second
-   pass would shift already-shifted days again. */
-const SHIFT_KEY = "readyByFeb1.shifted1";
-function migrateShift(){
-  try{ if(localStorage.getItem(SHIFT_KEY)) return; }catch(e){ return; }
-  const out = {};
-  for(const id in state){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(id)) continue;
-    const dt = parseISO(id); dt.setDate(dt.getDate() - 1);
-    const nid = isoOf(dt), r = state[id] || {};
-    const move = o => { const m = {}; for(const k in (o||{})) m[k.split("|").length > 1 ? nid + "|" + k.split("|").slice(1).join("|") : k] = o[k]; return m; };
-    out[nid] = {
-      done: move(r.done), star: move(r.star), hint: move(r.hint),
-      body: r.body || {}, note: r.note || "", phone: r.phone || "", t: Date.now()
-    };
-  }
-  state = out;
-  saveLocal();
-  for(const id in state) dirty[id] = true;
-  try{ localStorage.setItem(SHIFT_KEY, "1"); }catch(e){}
+/* A day that is not in the plan cannot be shown or ticked, so it must never
+   enter the state. This guards both directions and is safe to run any number
+   of times — unlike the one-day migration it replaces, which shifted a day
+   again on any device that had already synced the shifted copy. */
+function pruneStrays(){
+  let changed = false;
+  for(const id in state) if(!DAY_INDEX[id]){ delete state[id]; changed = true; }
+  if(changed) saveLocal();
 }
 
 /* ============================ BOOT ============================ */
 function start(hot){
   loadLocal();
   if(hot && hot.state) for(const k in hot.state) mergeRecord(k, hot.state[k]);
-  migrateShift();
+  pruneStrays();
   loadQ();
   buildPhases();
   buildProjects();
