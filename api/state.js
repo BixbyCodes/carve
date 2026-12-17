@@ -1,8 +1,17 @@
-import { put, head } from "@vercel/blob";
+import { put, head, list, del } from "@vercel/blob";
 
-/* The state lives in one JSON blob. Its path carries a secret segment from the
-   environment so the public blob URL is not guessable from this source file. */
-const FILE = () => "carve/" + (process.env.CARVE_PATH || "default") + "/state.json";
+/* The state lives in one JSON blob under a directory whose name carries a secret
+   segment from the environment, so the public blob URL is not guessable from this
+   source file.
+
+   Each save writes a NEW file rather than overwriting one. The blob CDN keeps
+   serving a cached copy of a stable URL for a while even with s-maxage=0, which
+   made a read right after a write hand back the previous state; a URL that has
+   never been requested cannot be stale. The newest file wins and the ones it
+   replaces are deleted. */
+const DIR = () => "carve/" + (process.env.CARVE_PATH || "default") + "/";
+const SNAP = /^state-(\d+)-[a-z0-9]+\.json$/;
+const LEGACY = () => DIR() + "state.json";
 
 const MAX_DAYS  = 400;
 const MAX_KEYS  = 60;
@@ -48,14 +57,21 @@ function mergeInto(days, incoming){
   return changed;
 }
 
-async function readDays(){
-  let meta = null;
-  try{ meta = await head(FILE()); }
-  catch(e){ return {}; }                       /* not written yet */
-  if(!meta) return {};
-  const url = meta.downloadUrl || meta.url;
-  const bust = url + (url.includes("?") ? "&" : "?") + "v=" + Date.now();
-  const r = await fetch(bust, { cache: "no-store" });
+/* Newest first. The number in the name is the millisecond it was written, so the
+   order does not depend on the store's own timestamps. */
+async function snapshots(){
+  const { blobs } = await list({ prefix: DIR(), limit: 1000 });
+  return blobs
+    .map(b => {
+      const m = String(b.pathname).split("/").pop().match(SNAP);
+      return m ? { url: b.url, download: b.downloadUrl || b.url, n: Number(m[1]) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, z) => z.n - a.n);
+}
+
+async function fetchDays(url){
+  const r = await fetch(url, { cache: "no-store" });
   if(!r.ok) return {};
   try{
     const j = await r.json();
@@ -63,14 +79,29 @@ async function readDays(){
   }catch(e){ return {}; }
 }
 
+async function readDays(){
+  const snaps = await snapshots();
+  if(snaps.length) return fetchDays(snaps[0].download);
+  /* nothing saved in the new shape yet: fall back to the single file it replaced */
+  try{
+    const meta = await head(LEGACY());
+    if(meta) return fetchDays(meta.downloadUrl || meta.url);
+  }catch(e){}
+  return {};
+}
+
 async function writeDays(days){
-  await put(FILE(), JSON.stringify({ days, u: Date.now() }), {
+  const before = await snapshots();
+  const name = DIR() + "state-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".json";
+  await put(name, JSON.stringify({ days, u: Date.now() }), {
     access: "public",
     contentType: "application/json",
     addRandomSuffix: false,
     allowOverwrite: true,
     cacheControlMaxAge: 0
   });
+  const stale = before.map(s => s.url);
+  if(stale.length){ try{ await del(stale); }catch(e){} }
 }
 
 export default async function handler(req, res){
