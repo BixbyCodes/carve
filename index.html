@@ -64,6 +64,10 @@ button{font:inherit;color:inherit}
 /* ---------- pairing strip ---------- */
 .signin{max-width:980px;margin:0 auto;padding:13px 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   border-bottom:1px solid var(--rule-2);background:#f6e9c9}
+/* display:flex above beats the browser's own [hidden]{display:none}, so the
+   strip stayed on screen however often the script set hidden. It has to be
+   turned off explicitly. */
+.signin[hidden]{display:none}
 .signin .st{font-size:14px;color:var(--ink-2);flex:1;min-width:200px}
 .signin .st b{color:var(--ink);font-weight:600}
 .signin input{width:118px;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);
@@ -71,6 +75,9 @@ button{font:inherit;color:inherit}
 .signin input:focus{outline:none;border-color:var(--red)}
 .signin .msg{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .signin .msg.bad{color:var(--red)}
+.signin .x{background:none;border:0;cursor:pointer;color:var(--ink-3);font:400 21px/1 var(--sans);
+  padding:2px 6px;margin-left:auto;border-radius:2px}
+.signin .x:hover{color:var(--ink);background:rgba(0,0,0,.06)}
 
 /* ---------- marginalia ----------
    Notes in the gutter, the way a logbook is annotated. They appear only when
@@ -474,6 +481,7 @@ html[data-tab="projects"] .filters,html[data-tab="projects"] .phasewrap,html[dat
   <button class="btn solid" id="pinGo">Connect</button>
   <button class="btn" id="pinLink" hidden>Copy my phone link</button>
   <span class="msg" id="pinMsg"></span>
+  <button class="x" id="pinX" aria-label="Close this strip" title="Close">&#215;</button>
 </div>
 
 <div class="wrap">
@@ -2253,6 +2261,12 @@ function start(hot){
 const API = location.hostname.endsWith("vercel.app") ? "/api/state" : "https://carve-xi.vercel.app/api/state";
 const PIN_KEY = "readyByFeb1.pin";
 let pin = "", dirty = Object.create(null), pushTimer = null, pulling = false, pollTimer = null;
+/* If he closes the strip it stays closed, whatever the sync layer thinks. He
+   can always re-open it from the sync button in the footer. Nothing is more
+   annoying than a bar that will not go away. */
+const HIDE_KEY = "readyByFeb1.nostrip";
+let dismissed = false;
+try{ dismissed = localStorage.getItem(HIDE_KEY) === "1"; }catch(e){}
 
 function setSync(on, txt){
   const s = document.getElementById("sync");
@@ -2260,6 +2274,7 @@ function setSync(on, txt){
   document.getElementById("syncTxt").textContent = txt;
 }
 function showSignin(show, msg, bad){
+  if(show && dismissed) show = false;
   document.getElementById("signin").hidden = !show;
   const m = document.getElementById("pinMsg");
   m.textContent = msg || "";
@@ -2358,7 +2373,7 @@ async function connect(){
   if(!pin){ setSync(false, "Not syncing"); showSignin(true, ""); return; }
   setSync(false, "Connecting…");
   await pull();
-  if(pin) startPolling();
+  if(pin){ showSignin(false, ""); startPolling(); }
 }
 
 /* Some browsers throw storage away between visits — an in-app browser opened
@@ -2433,6 +2448,11 @@ async function tryPin(){
   }
 }
 
+document.getElementById("pinX").addEventListener("click", ()=>{
+  dismissed = true;
+  try{ localStorage.setItem(HIDE_KEY, "1"); }catch(e){}
+  document.getElementById("signin").hidden = true;
+});
 document.getElementById("pinGo").addEventListener("click", tryPin);
 document.getElementById("pinInput").addEventListener("keydown", e=>{
   if(e.key === "Enter"){ e.preventDefault(); tryPin(); }
@@ -2441,6 +2461,7 @@ document.getElementById("sync").addEventListener("click", ()=>{
   if(pin){ setSync(true, "Checking…"); pull(); return; }
   const el = document.getElementById("signin");
   const openIt = el.hidden;
+  if(openIt){ dismissed = false; try{ localStorage.removeItem(HIDE_KEY); }catch(e){} }
   showSignin(openIt, "");
   offerLink();
   if(openIt) document.getElementById("pinInput").focus();
