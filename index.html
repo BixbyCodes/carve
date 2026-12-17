@@ -1682,11 +1682,30 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   saveLocal(); render();
 });
 
+/* ---- the day turning over ----
+   The card is chosen from today's date at build time, so a page left open
+   overnight would keep yesterday's lap. Check the date on a timer and whenever
+   the tab comes back to the front, and rebuild when it has moved on. */
+let shownDay = null;
+function rollover(){
+  const t = todayISO();
+  if(t === shownDay) return;
+  shownDay = t;
+  buildFocus();
+  buildLog();
+  cacheNodes();
+  document.querySelectorAll("textarea[data-note]").forEach(autosize);
+  doRender();
+}
+setInterval(rollover, 60000);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") rollover(); });
+
 /* ============================ BOOT ============================ */
 function start(hot){
   loadLocal();
   if(hot && hot.state) for(const k in hot.state) mergeRecord(k, hot.state[k]);
   buildPhases();
+  shownDay = todayISO();
   buildFocus();
   buildLog();
   cacheNodes();
