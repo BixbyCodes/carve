@@ -1,7 +1,8 @@
 # carve
 
-A 46-day training logbook, 18 December 2026 to 1 February 2027 — the day the
-applications start going out properly. Set like a printed log: warm paper,
+A 46-day training logbook. Lap 01 is **17 December 2026**, the day he actually
+started; the last lap is **31 January 2027**, and the applications go out on
+**1 February**. Set like a printed log: warm paper,
 ruled lines, black ink, one red.
 
 ## What a day asks for
@@ -38,7 +39,7 @@ when it can be answered out loud, without notes.
 ## The three stints
 
 1. **Shakedown** (laps 01–07) — reflexes, not revision. Five easy problems a day.
-2. **The long stint** (laps 08–35) — pattern by pattern, with a mock OA each Thursday.
+2. **The long stint** (laps 08–35) — pattern by pattern, with a mock OA each Wednesday.
 3. **Final stint** (laps 36–46) — mocks, re-runs, and the applications already moving.
 
 ## Stats
