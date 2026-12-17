@@ -72,6 +72,30 @@ button{font:inherit;color:inherit}
 .signin .msg{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .signin .msg.bad{color:var(--red)}
 
+/* ---------- marginalia ----------
+   Notes in the gutter, the way a logbook is annotated. They appear only when
+   there is real room beside the column, never on a laptop or a phone, and the
+   width is taken from whatever the gutter actually has. Five of them on a very
+   long page: a margin note stops being a margin note once there are many. */
+.mnote{display:none}
+@media (min-width:1380px){
+  .mnote{
+    display:block;position:absolute;
+    width:min(190px, calc((100vw - 1040px)/2 - 34px));
+    font-size:12.5px;line-height:1.62;color:var(--ink-3);
+  }
+  .mnote.ml{right:calc(100% + 34px);text-align:right;border-right:1px solid var(--rule);padding-right:14px}
+  .mnote.mr{left:calc(100% + 34px);border-left:1px solid var(--rule);padding-left:14px}
+  .mnote .mh{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--rule-3);margin-bottom:8px}
+  .mnote.mr .mh{color:#c49a4a}
+  .mnote b{color:var(--ink-2);font-weight:600}
+  .mnote em{font-style:italic;color:var(--ink-2)}
+  .mnote .om{font-family:"Noto Sans Devanagari",serif;font-size:17px;line-height:1.5;color:#a8741b;
+    display:block;margin-bottom:9px}
+  .mast,.clockbar,.blesswrap,.phasewrap{position:relative}
+}
+
 /* ---------- masthead ---------- */
 .mast{padding:52px 0 0}
 .eyebrow{font-size:10.5px;color:var(--ink-3);margin-bottom:20px;overflow-wrap:anywhere}
@@ -219,7 +243,7 @@ html[data-mock="on"] .focuscard{border-color:var(--red)}
 .blessing .sans{font-family:"Noto Sans Devanagari",serif;font-weight:600;font-size:22px;line-height:1.6;color:var(--ink);margin-top:11px}
 .blessing .tr{font-size:10px;color:var(--ink-3);margin-top:6px;letter-spacing:.1em}
 .blessing .txt{margin-top:13px;font-size:15px;line-height:1.7;color:var(--ink-2);max-width:70ch}
-html[data-tab="learning"] .blessing,html[data-tab="body"] .blessing,html[data-tab="projects"] .blessing{display:none}
+html[data-tab="learning"] .blesswrap,html[data-tab="body"] .blesswrap,html[data-tab="projects"] .blesswrap{display:none}
 
 /* ---------- re-run list ---------- */
 .vault{margin-top:52px;padding-top:20px;border-top:1px solid var(--rule-2)}
@@ -353,7 +377,7 @@ input[type=checkbox].cb:checked::after{content:"";position:absolute;left:5.6px;t
 /* ---------- which view shows what ---------- */
 html[data-tab="race"] #protocol,html[data-tab="race"] #projects,
 html[data-tab="race"] .filters,html[data-tab="race"] .vault,
-html[data-tab="race"] .lede,html[data-tab="race"] #phases{display:none}
+html[data-tab="race"] .lede,html[data-tab="race"] .phasewrap{display:none}
 html[data-tab="learning"] #protocol,html[data-tab="learning"] #projects,
 html[data-tab="learning"] .studio,html[data-tab="learning"] .today-head,
 html[data-tab="learning"] .clockbar,html[data-tab="learning"] .focuscard{display:none}
@@ -370,7 +394,7 @@ html[data-tab="body"] .track.body{margin-top:0}
 html[data-tab="body"] #protocol{margin-top:4px}
 html[data-tab="projects"] .studio,html[data-tab="projects"] .today-head,html[data-tab="projects"] .clockbar,
 html[data-tab="projects"] .focuscard,html[data-tab="projects"] .vault,html[data-tab="projects"] .lede,
-html[data-tab="projects"] .filters,html[data-tab="projects"] #phases,html[data-tab="projects"] #protocol{display:none}
+html[data-tab="projects"] .filters,html[data-tab="projects"] .phasewrap,html[data-tab="projects"] #protocol{display:none}
 
 /* ---------- long lists stay cheap ---------- */
 .day{content-visibility:auto;contain-intrinsic-size:auto 240px}
@@ -454,7 +478,18 @@ html[data-tab="projects"] .filters,html[data-tab="projects"] #phases,html[data-t
 <div class="wrap">
 
   <header class="mast">
-    <div class="eyebrow">Driver <b>Utsav Tripathi</b> · Season 2027 · 18 Dec – 01 Feb · 46 laps</div>
+    <aside class="mnote ml" style="top:118px">
+      <span class="mh">How this works</span>
+      Mark each problem as you finish it. Log the walk. Put in the hour the phone went down.
+      That is the whole ritual — <b>three marks a day</b>, and the page does the rest.
+    </aside>
+    <aside class="mnote mr" style="top:118px">
+      <span class="mh">On the walk</span>
+      <span class="om">ॐ नमः शिवाय</span>
+      Five syllables, said outside in the morning. Shiva is <b>Ashutosh</b> — quickly pleased.
+      There is no ritual here you cannot afford.
+    </aside>
+    <div class="eyebrow">Driver <b>Utsav Tripathi</b> · Season 2027 · 17 Dec – 31 Jan · 46 laps · Apply 1 Feb</div>
     <h1>Forty-six laps<br>to <em>the flag</em>.</h1>
     <p class="lede">One week to get the syntax back under your fingers, a month of pattern-by-pattern DSA revision, and a final week of mocks, running 17 December to 31 January. Every evening, a MERN or project topic from your own resume — because <b>Second Brain</b>, <b>Listhub</b> and the <b>Career Ascent</b> payment flow are what the interview will actually be about. On <b>1 February</b> you start applying.</p>
     <div class="tiles">
@@ -522,13 +557,27 @@ html[data-tab="projects"] .filters,html[data-tab="projects"] #phases,html[data-t
     <span class="when" id="focusWhen"></span>
   </div>
   <div class="clockbar">
+    <aside class="mnote ml" style="top:0">
+      <span class="mh">Marking</span>
+      One tap: <b>solved clean</b>. Two: <b>you needed a hint</b> — it returns to the re-run list
+      on its own. Three clears it.
+      <br><br>Start the clock before the first problem. The test is speed, not knowing.
+    </aside>
     <span class="clockv" id="clockV">00:00</span>
     <button class="btn solid" id="clockBtn">Start the clock</button>
     <span class="clocknote" id="clockNote"></span>
   </div>
   <div class="focuscard" id="focusCard"></div>
 
-  <section class="blessing" id="blessing"></section>
+  <div class="blesswrap">
+    <aside class="mnote mr" style="top:6px">
+      <span class="mh">Say it as done</span>
+      Not <em>I want to clear the OA</em>. Say <b>I solve clean, inside the time.</b>
+      Present tense, out loud, on the walk. The mind believes the sentence you repeat,
+      not the one you wish for.
+    </aside>
+    <section class="blessing" id="blessing"></section>
+  </div>
 
   <section class="vault">
     <h3>Re-run list <span class="cnt" id="vaultCount">0</span></h3>
@@ -603,7 +652,14 @@ html[data-tab="projects"] .filters,html[data-tab="projects"] #phases,html[data-t
     <div class="note hard"><b>Two things worth getting checked, not worried about.</b> First: if the tiredness is still there after three or four weeks of real sleep and daily movement, ask a doctor for a CBC, vitamin D, B12 and thyroid (TSH) panel. Deficiencies in all four are very common in India, they produce exactly this flattened no-energy feeling, and no amount of discipline fixes a deficiency. Second: if the tissue behind either nipple feels firm, rubbery or tender rather than soft like the fat around it, that is worth mentioning to a doctor too — it is a different, common and treatable thing that diet alone does not shift. Both are quick questions at a clinic. I'm not a doctor and can't tell you what's going on from here.</div>
   </section>
 
-  <main id="phases"></main>
+  <div class="phasewrap">
+    <aside class="mnote ml" style="top:2px">
+      <span class="mh">On a bad night</span>
+      One problem and the walk. <b>Stop there.</b> The lap still counts as held and the chain
+      does not break. That is the entire point of the floor.
+    </aside>
+    <main id="phases"></main>
+  </div>
 
   <footer class="foot">
     <p>Every tick is saved to the tracker’s own database, so your phone and your laptop show the same thing. The walk is the floor — on the worst day, you still do the walk.</p>
