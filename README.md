@@ -1,50 +1,40 @@
 # carve
 
-A 46-day training tracker, built around a single idea: **you start as an uncarved block of
-marble, and the work carves you out.**
+A 46-day tracker that runs from **18 December 2026** to **1 February 2027** — the day
+the applications start going out. Three things every day, no more:
 
-Live: https://bixbycodes.github.io/carve/
+- **DSA** — named LeetCode problems, Java, with a syntax drill underneath.
+- **Body** — one prescribed activity, building from a 30-minute walk to a 25-minute run.
+- **MERN** — one topic to revise and one thing to build, drawn from the projects on the résumé.
 
-## What it does
+A figure drawn on canvas stands beside it and grows stronger as the work is logged.
 
-Three inputs drive one figure, drawn procedurally on a `<canvas>`:
+| Stat | Driven by |
+| --- | --- |
+| **Strength** | days marked *Moved* — lifetime count and the last 14 days |
+| **Mind** | plan items ticked, with rust setting in after three idle days |
+| **Vitality** | days marked *Ate clean* and *Slept 7h* |
 
-| Input | Stat | What it changes |
-|---|---|---|
-| Training logged | **Strength** | Shoulder width, limb mass, posture, muscle definition |
-| Plan items ticked | **Mind** | The constellation above the head, facial definition |
-| Clean eating logged | **Vitality** | Stone colour — cold grey and cracked, to warm polished ivory |
+## The three stints
 
-Overall progress (`0.5·mind + 0.25·strength + 0.25·vitality`) controls how far the figure has
-emerged from the raw block. At zero it is a block of stone with a ghost of a figure etched
-inside it. At one hundred it is a finished statue on a plinth.
+1. **Shakedown** (laps 01–07) — reflexes, not revision. Five easy problems a day.
+2. **The long stint** (laps 08–35) — pattern by pattern, the real revision.
+3. **Final stint** (laps 36–46) — mocks and re-runs.
 
-Strength and vitality are weighted toward the **last 14 days**, so they decay if you stop.
-Mind is cumulative, but rusts after three idle days. That is deliberate.
+## Where progress is kept
 
-## The plan it tracks
+Every tick is written to `localStorage` first, so the page is instant and works with no
+signal. It is then pushed to `/api/state`, a serverless function that keeps one JSON
+document in a Vercel Blob store. A device is paired by entering the sync code once, after
+which the phone and the laptop show the same thing. Per day, the newest write wins.
 
-18 Dec 2026 → 1 Feb 2027, in three phases:
-
-1. **Hands steady** (18–24 Dec) — a syntax-reflex week, five easy problems a day in Java.
-2. **Full DSA revision** (25 Dec – 24 Jan) — one pattern a day, mock OAs every Thursday.
-3. **Interview shape** (25 Jan – 1 Feb) — project grills, mock interviews, applications.
-
-157 named LeetCode problems, each linked. Every day also carries a MERN or project-revision
-task tied to real codebases rather than a generic syllabus.
+The endpoint takes the code in an `x-carve-pin` header and answers nothing without it.
+Both the code and the blob path live in the project's environment variables —
+`CARVE_PIN`, `CARVE_PATH` and `BLOB_READ_WRITE_TOKEN` — and never appear in this repo.
 
 ## Running it
 
-It is one HTML file with no build step and no dependencies beyond two Google Fonts.
+It is one HTML file plus one function. Serve the folder (`python3 -m http.server`) and the
+page works on local storage alone; `vercel dev` adds the API.
 
-```sh
-open index.html          # or serve the folder however you like
-```
-
-Progress is stored in `localStorage` under the key `readyByFeb1.v1`, so it stays on the device.
-The same file also runs as a Claude artifact, where it picks up a synced key-value store if one
-is available and falls back to `localStorage` if not.
-
-## Stack
-
-Vanilla HTML, CSS and JavaScript. Canvas 2D for the figure. No framework, no bundler.
+Local keys: `readyByFeb1.v1` holds progress, `readyByFeb1.pin` holds the sync code.
