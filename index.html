@@ -472,6 +472,7 @@ html[data-tab="projects"] .filters,html[data-tab="projects"] .phasewrap,html[dat
   <p class="st" id="signinSt">This device is saving locally only. Enter your sync code to share progress with your phone.</p>
   <input id="pinInput" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Sync code" placeholder="000000">
   <button class="btn solid" id="pinGo">Connect</button>
+  <button class="btn" id="pinLink" hidden>Copy my phone link</button>
   <span class="msg" id="pinMsg"></span>
 </div>
 
@@ -2351,12 +2352,56 @@ function startPolling(){
 }
 
 async function connect(){
-  try{ pin = localStorage.getItem(PIN_KEY) || ""; }catch(e){ pin = ""; }
+  const fromURL = codeFromURL();
+  try{ pin = fromURL || localStorage.getItem(PIN_KEY) || ""; }catch(e){ pin = fromURL; }
+  if(fromURL){ try{ localStorage.setItem(PIN_KEY, fromURL); }catch(e){} }
   if(!pin){ setSync(false, "Not syncing"); showSignin(true, ""); return; }
   setSync(false, "Connecting…");
   await pull();
   if(pin) startPolling();
 }
+
+/* Some browsers throw storage away between visits — an in-app browser opened
+   from a chat, or a private window. There the code never survives a reload and
+   the strip comes back every time. So the link can carry the code as well: the
+   bookmark becomes the sign-in. The code is removed from the address bar the
+   moment it is read, so it is not left sitting on screen or in history. */
+function storageHolds(){
+  try{
+    localStorage.setItem("readyByFeb1.probe", "1");
+    const ok = localStorage.getItem("readyByFeb1.probe") === "1";
+    localStorage.removeItem("readyByFeb1.probe");
+    return ok;
+  }catch(e){ return false; }
+}
+function codeFromURL(){
+  const m = (location.hash + "&" + location.search).match(/[#?&]code=(\d{1,6})/);
+  if(!m) return "";
+  const keep = location.hash.replace(/[#&]code=\d{1,6}/, "").replace(/^&/, "#");
+  history.replaceState(null, "", location.pathname + (keep && keep !== "#" ? keep : ""));
+  return m[1];
+}
+function phoneLink(){
+  return location.origin + location.pathname + "#code=" + pin;
+}
+function offerLink(){
+  const b = document.getElementById("pinLink");
+  b.hidden = !pin;
+}
+document.getElementById("pinLink").addEventListener("click", async ()=>{
+  const url = phoneLink();
+  let ok = false;
+  try{ await navigator.clipboard.writeText(url); ok = true; }catch(e){}
+  if(!ok){
+    const t = document.createElement("textarea");
+    t.value = url; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(t);
+  }
+  showSignin(true, ok ? "Link copied — send it to your phone" : url, false);
+  document.getElementById("pinLink").hidden = false;
+});
 
 async function tryPin(){
   const field = document.getElementById("pinInput");
@@ -2368,10 +2413,20 @@ async function tryPin(){
     const res = await api("GET");
     try{ localStorage.setItem(PIN_KEY, pin); }catch(e){}
     field.value = "";
-    showSignin(false, "");
     absorb(res.days);
     setSync(true, "Synced");
     startPolling();
+    if(storageHolds()){
+      showSignin(false, "");
+    }else{
+      /* It connected, and it will sync for as long as this page stays open.
+         But this browser forgets, so say so rather than hide and surprise him. */
+      document.getElementById("signinSt").innerHTML =
+        "<b>Connected.</b> This browser forgets the code when you close it. " +
+        "Copy the link below and open the tracker from that instead.";
+      showSignin(true, "Connected", false);
+      offerLink();
+    }
   }catch(e){
     pin = "";
     showSignin(true, e.pin ? "Wrong code" : "Cannot reach the server", true);
@@ -2387,6 +2442,7 @@ document.getElementById("sync").addEventListener("click", ()=>{
   const el = document.getElementById("signin");
   const openIt = el.hidden;
   showSignin(openIt, "");
+  offerLink();
   if(openIt) document.getElementById("pinInput").focus();
 });
 
